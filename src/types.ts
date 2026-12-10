@@ -82,3 +82,11 @@ type RegionId = "r1" | "r2" | "r3";
 type PlayerId = "p1" | "p2";
 type CardId = "c1" | "c2" | "c3";
 type BuffId = "b1" | "b2" | "b3";
+
+export type GameError = "not-enough-coins";
+
+export type Result<T, E = GameError> =
+  { ok: true; value: T } | { ok: false; error: E };
+
+export const ok = <T>(value: T): Result<T, never> => ({ ok: true, value });
+export const err = <E>(error: E): Result<never, E> => ({ ok: false, error });
