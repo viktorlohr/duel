@@ -52,6 +52,8 @@ export type GameAction = GameActionBase &
 
 export type GameState = {
   currentPlayer: PlayerId;
+  cardsForSale: CardId[];
+  regionsForSale: RegionId[];
   regionStates: Record<RegionId, RegionState>;
   playerStates: Record<PlayerId, PlayerState>;
 };
