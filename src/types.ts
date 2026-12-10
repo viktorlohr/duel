@@ -1,13 +1,13 @@
-type CardBase = {
+export type Card = {
   cardId: CardId;
-  chapter: number;
+  level: number;
   cost: Cost;
-  grants: GameActionGrant[];
+  grants: ActionGrant[];
 };
 
-export type Cost 
+export type Cost = Record<"coins" | AbilityId, number>;
 
-export type GameActionGrant =
+export type ActionGrant =
   | {
       kind: "grant-attack";
       attackPoints: number;
@@ -19,22 +19,35 @@ export type GameActionGrant =
     }
   | {
       kind: "grant-decision";
-      possibleGrants: GameActionGrant[];
+      possibleGrants: ActionGrant[];
     };
 
 export type GameActionBase = {
   performedBy: PlayerId;
-  origin: CardId;
 };
-
 export type GameAction = GameActionBase &
   (
+    | {
+        kind: "buy-card";
+        cardId: CardId;
+      }
+    | {
+        kind: "sell-card";
+        cardId: CardId;
+      }
+    | {
+        kind: "buy-region";
+        regionId: RegionId;
+      }
     | {
         kind: "attack";
         attackPoints: number;
         region: RegionId;
       }
-    | {}
+    | {
+        kind: "add-coins";
+        coins: number;
+      }
   );
 
 export type GameState = {
@@ -49,9 +62,21 @@ type RegionState = {
 };
 
 type PlayerState = {
+  playerId: PlayerId;
   coins: number;
+  abilities: Record<AbilityId, number>;
+  jokerAbilities: JokerAbility[];
+  bonusPoints: number;
+  buffs: BuffId[];
+
+  // only when there are no grants left will the game switch turns
+  actionGrants: ActionGrant[];
 };
 
+type JokerAbility = AbilityId[]; // represents choices
+
+type AbilityId = "a1" | "a2" | "a3";
 type RegionId = "r1" | "r2" | "r3";
 type PlayerId = "p1" | "p2";
 type CardId = "c1" | "c2" | "c3";
+type BuffId = "b1" | "b2" | "b3";
