@@ -1,5 +1,11 @@
-import type { GameState } from "../types";
-import { blankState } from "./blank-state";
+import type { CardConfig, GameState } from "../types";
+import {
+  someGrant,
+  blankCardConfig,
+  blankCost,
+  blankState,
+  makeBlankCard,
+} from "../test/blank-game-data";
 
 const state: GameState = {
   ...blankState,
@@ -20,13 +26,22 @@ const state: GameState = {
 };
 
 const cardConfig: CardConfig = {
-  c1:
-}
+  ...blankCardConfig,
+  c1: {
+    ...makeBlankCard("c1"),
+    cost: {
+      ...blankCost,
+      a1: 2,
+      a2: 3,
+    },
+    grants: [someGrant],
+  },
+};
 
 describe("handleBuyCard", () => {
-  it.todo("rejects the purchase if the player cannot afford it");
+  it("rejects the purchase if the player cannot afford it");
   it.todo(
-    "removes the CardId from the table and puts it in the users playedCards",
+    "removes the CardId from the table and puts it in the player's playedCards",
   );
   it.todo("grants the player the associated actions");
   it.todo("leaves the other player untouched");
