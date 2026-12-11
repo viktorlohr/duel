@@ -79,9 +79,8 @@ export type Player = {
   jokerAbilities: JokerAbility[];
   bonusPoints: number;
   buffs: BuffId[];
-
-  // only when there are no grants left will the game switch turns
   actionGrants: ActionGrant[];
+  playedCards: CardId[];
 };
 
 export type Buff = {
