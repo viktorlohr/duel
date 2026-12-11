@@ -19,6 +19,10 @@ const state: GameState = {
   },
 };
 
+const cardConfig: CardConfig = {
+  c1:
+}
+
 describe("handleBuyCard", () => {
   it.todo("rejects the purchase if the player cannot afford it");
   it.todo(

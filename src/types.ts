@@ -20,6 +20,10 @@ export type ActionGrant =
       bonusPoints: number;
     }
   | {
+      kind: "grant-abilities";
+      abilities: AbilityId[];
+    }
+  | {
       kind: "grant-decision";
       possibleGrants: ActionGrant[];
     };

@@ -1,4 +1,5 @@
-import type { GameState } from "../types";
+import { blankCost } from "../game-config";
+import type { Card, CardConfig, CardId, GameState } from "../types";
 
 export const blankState: GameState = {
   currentPlayer: "p1",
@@ -49,3 +50,20 @@ export const blankState: GameState = {
     },
   },
 };
+
+export const blankCardConfig: CardConfig = {
+  c1: makeBlankCard("c1"),
+  c2: makeBlankCard("c2"),
+  c3: makeBlankCard("c3"),
+};
+
+function makeBlankCard(cardId: CardId): Card {
+  return {
+    cardId,
+    level: 1,
+    cost: {
+      ...blankCost,
+    },
+    grants: [],
+  };
+}
