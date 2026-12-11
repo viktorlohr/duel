@@ -1,5 +1,5 @@
 import { blankCost } from "./test/blank-game-data";
-import type { CardConfig, Cost } from "./types";
+import type { CardConfig } from "./types";
 
 export const cardConfig: CardConfig = {
   c1: {

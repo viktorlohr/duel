@@ -105,7 +105,7 @@ export type BuffId = "b1" | "b2" | "b3";
 export type GameResult = Result<GameState>;
 
 export type GameError =
-  "not-enough-coins" | "unknown-command" | "not-implemented";
+  "not-enough-coins" | "not-for-sale" | "unknown-command" | "not-implemented";
 
 export type CardConfig = Record<CardId, Card>;
 export type RegionConfig = Record<RegionId, Region>;

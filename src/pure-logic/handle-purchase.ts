@@ -17,9 +17,14 @@ export function handleBuyCard(
 ): GameResult {
   const pId = action.performedBy;
   const player = state.players[pId];
-  const card = cardConfig[action.cardId];
+  const cardId = action.cardId;
+  const card = cardConfig[cardId];
   const cost = card.cost;
   const coinCost = calculateCoinCost(player, cost);
+
+  if (!state.cardsForSale.includes(action.cardId)) {
+    return err("not-for-sale");
+  }
 
   if (coinCost > player.coins) {
     return err("not-enough-coins");
@@ -29,9 +34,15 @@ export function handleBuyCard(
     ...player,
     coins: player.coins - coinCost,
     actionGrants: [...card.grants, ...player.actionGrants],
+    playedCards: [cardId, ...player.playedCards],
   };
 
-  return ok({ ...state, players: { ...state.players, [pId]: updatedPlayer } });
+  return ok({
+    ...state,
+    cardsForSale: state.cardsForSale.filter((cid) => cid != cardId),
+
+    players: { ...state.players, [pId]: updatedPlayer },
+  });
 }
 
 function calculateCoinCost(player: Player, cost: Cost): number {
