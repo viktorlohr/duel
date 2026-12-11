@@ -7,7 +7,7 @@ export type Card = {
   grants: ActionGrant[];
 };
 
-export type Cost = Partial<Record<"coins" | AbilityId, number>>;
+export type Cost = Record<"coins" | AbilityId, number>;
 
 export type ActionGrant =
   | {
@@ -63,8 +63,8 @@ export type GameState = {
   currentPlayer: PlayerId;
   cardsForSale: CardId[];
   regionsForSale: RegionId[];
-  regionStates: Record<RegionId, Region>;
-  playerStates: Record<PlayerId, Player>;
+  regions: Record<RegionId, Region>;
+  players: Record<PlayerId, Player>;
 };
 
 export type Region = {
