@@ -7,7 +7,7 @@ export type Card = {
   grants: ActionGrant[];
 };
 
-export type Cost = Partial<Record<"coins" | AbilityId, number>>;
+export type Cost = Record<"coins" | AbilityId, number>;
 
 export type ActionGrant =
   | {
@@ -18,6 +18,10 @@ export type ActionGrant =
   | {
       kind: "grant-bonus";
       bonusPoints: number;
+    }
+  | {
+      kind: "grant-abilities";
+      abilities: AbilityId[];
     }
   | {
       kind: "grant-decision";
@@ -63,25 +67,24 @@ export type GameState = {
   currentPlayer: PlayerId;
   cardsForSale: CardId[];
   regionsForSale: RegionId[];
-  regionStates: Record<RegionId, Region>;
-  playerStates: Record<PlayerId, Player>;
+  regions: Record<RegionId, Region>;
+  players: Record<PlayerId, Player>;
 };
 
-type Region = {
+export type Region = {
   ownedBy: PlayerId | undefined;
   attackedBy: { playerId: PlayerId; attackPoints: number } | undefined;
 };
 
-type Player = {
+export type Player = {
   playerId: PlayerId;
   coins: number;
   abilities: Record<AbilityId, number>;
   jokerAbilities: JokerAbility[];
   bonusPoints: number;
   buffs: BuffId[];
-
-  // only when there are no grants left will the game switch turns
   actionGrants: ActionGrant[];
+  playedCards: CardId[];
 };
 
 export type Buff = {
@@ -91,21 +94,25 @@ export type Buff = {
     | { kind: "grant-arbitrary-attack-position" };
 };
 
-type JokerAbility = AbilityId[]; // represents choices
+export type JokerAbility = AbilityId[]; // represents choices
 
-type AbilityId = "a1" | "a2" | "a3";
-type RegionId = "r1" | "r2" | "r3";
-type PlayerId = "p1" | "p2";
-type CardId = "c1" | "c2" | "c3";
-type BuffId = "b1" | "b2" | "b3";
+export type AbilityId = "a1" | "a2" | "a3";
+export type RegionId = "r1" | "r2" | "r3";
+export type PlayerId = "p1" | "p2";
+export type CardId = "c1" | "c2" | "c3";
+export type BuffId = "b1" | "b2" | "b3";
 
 export type GameResult = Result<GameState>;
 
 export type GameError =
-  "not-enough-coins" | "unknown-command" | "not-implemented";
+  "not-enough-coins" | "not-for-sale" | "unknown-command" | "not-implemented";
+
+export type CardConfig = Record<CardId, Card>;
+export type RegionConfig = Record<RegionId, Region>;
+export type BuffConfig = Record<BuffId, Buff>;
 
 export type GameConfig = {
-  cards: Record<CardId, Card>;
-  regions: Record<RegionId, Region>;
-  buffs: Record<BuffId, Buff>;
+  cardConfig: CardConfig;
+  regionConfig: RegionConfig;
+  buffConfig: BuffConfig;
 };
