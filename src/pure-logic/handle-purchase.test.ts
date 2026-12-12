@@ -26,24 +26,6 @@ const state: GameState = {
   },
 };
 
-const invalidAction2: BuyCardAction = {
-  performedBy: "p1",
-  kind: "buy-card",
-  cardId: "c1",
-};
-
-const invalidAction1: BuyCardAction = {
-  performedBy: "p1",
-  kind: "buy-card",
-  cardId: "c3",
-};
-
-const action: BuyCardAction = {
-  performedBy: "p1",
-  kind: "buy-card",
-  cardId: "c2",
-};
-
 const cardConfig: CardConfig = {
   ...blankCardConfig,
   c1: {
@@ -64,6 +46,24 @@ const cardConfig: CardConfig = {
   },
 };
 
+const invalidAction2: BuyCardAction = {
+  performedBy: "p1",
+  kind: "buy-card",
+  cardId: "c1",
+};
+
+const invalidAction1: BuyCardAction = {
+  performedBy: "p1",
+  kind: "buy-card",
+  cardId: "c3",
+};
+
+const action: BuyCardAction = {
+  performedBy: "p1",
+  kind: "buy-card",
+  cardId: "c2",
+};
+
 describe("handleBuyCard", () => {
   it("rejects the purchase if the card is not for sale", () => {
     const result = handleBuyCard(state, invalidAction1, cardConfig);
@@ -81,6 +81,7 @@ describe("handleBuyCard", () => {
 
     expect(result.error).toEqual("not-enough-coins");
   });
+
   it("removes the CardId from the table and puts it in the player's playedCards", () => {
     const newStateResult = handleBuyCard(state, action, cardConfig);
 
@@ -92,6 +93,7 @@ describe("handleBuyCard", () => {
     expect(newState.cardsForSale).toEqual(["c1"]);
     expect(newState.players.p1.playedCards).toEqual(["c2"]);
   });
+
   it("grants the player the associated actions", () => {
     const newStateResult = handleBuyCard(state, action, cardConfig);
     if (!newStateResult.ok) {
@@ -101,6 +103,16 @@ describe("handleBuyCard", () => {
     const newState = newStateResult.value;
 
     expect(newState.players.p1.actionGrants).toEqual([someGrant]);
+  });
+
+  it("removes the appropriate amount of coins from the player", () => {
+    const newStateResult = handleBuyCard(state, action, cardConfig);
+    if (!newStateResult.ok) {
+      throw new Error("should be ok. Msg: " + newStateResult.error);
+    }
+
+    const newState = newStateResult.value;
+    expect(newState.players.p1.coins).toEqual(0);
   });
 
   it("leaves the other player untouched", () => {

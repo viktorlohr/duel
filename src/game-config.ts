@@ -1,5 +1,5 @@
-import { blankCost } from "./test/blank-game-data";
-import type { CardConfig } from "./types";
+import { blankCost, makeBlankPlayer } from "./test/blank-game-data";
+import type { CardConfig, Player } from "./types";
 
 export const cardConfig: CardConfig = {
   c1: {
@@ -8,10 +8,9 @@ export const cardConfig: CardConfig = {
     cost: {
       ...blankCost,
       a1: 1,
-      a2: 1,
     },
     grants: [
-      { kind: "grant-attack", attackPoints: 2, possibleRegions: ["r1", "r2"] },
+      { kind: "grant-attack", attackPoints: 1, possibleRegions: ["r1", "r2"] },
     ],
   },
   c2: {
@@ -32,4 +31,9 @@ export const cardConfig: CardConfig = {
     },
     grants: [{ kind: "grant-abilities", abilities: ["a1", "a2", "a3"] }],
   },
+};
+
+export const initialP1: Player = {
+  ...makeBlankPlayer("p1"),
+  coins: 2,
 };
