@@ -29,6 +29,7 @@ export function CardCard({ card }: CardCardProps) {
           ))}
         </ul>
       </div>
+      <button>Purchase</button>
     </div>
   );
 }

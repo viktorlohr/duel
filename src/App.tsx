@@ -3,6 +3,7 @@ import CardsForSaleSection from "./components/cards-for-sale-section";
 import type { GameAction, GameError, GameState } from "./types";
 import { reduceGamestate } from "./pure-logic/reduce-game-state";
 import { gameConfig, initialGameState } from "./game-config";
+import { removeNullish } from "./utils";
 
 export type UiState = {
   state: GameState;
@@ -32,12 +33,13 @@ export default function App() {
   return (
     <DispatchContext value={dispatch}>
       <h1>Current Player: {state.currPlayerId}</h1>
+      <div>{JSON.stringify(removeNullish(currPlayer), null, 2)}</div>
       <h1>Cards for sale:</h1>
       <CardsForSaleSection cardsForSale={state.cardsForSale} />
       <h1>Granted actions:</h1>
       <ul>
         {currPlayer.actionGrants.map((grant) => (
-          <li>{JSON.stringify(grant)}</li>
+          <li>{JSON.stringify(removeNullish(grant))}</li>
         ))}
       </ul>
     </DispatchContext>
