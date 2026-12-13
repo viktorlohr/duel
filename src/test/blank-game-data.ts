@@ -1,5 +1,7 @@
 import type {
   ActionGrant,
+  Buff,
+  BuffId,
   Card,
   CardConfig,
   CardId,
@@ -86,5 +88,14 @@ export function makeBlankRegion(regionId: RegionId): Region {
     regionId,
     cost: { ...blankCost },
     grants: [someGrant],
+  };
+}
+
+export function makeBlankBuff(buffId: BuffId): Buff {
+  return {
+    buffId,
+    modifier: {
+      kind: "grant-nothing-yet",
+    },
   };
 }

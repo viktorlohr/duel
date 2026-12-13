@@ -1,6 +1,7 @@
 import {
   blankCost,
   blankState,
+  makeBlankBuff,
   makeBlankPlayer,
   makeBlankRegion,
 } from "./test/blank-game-data";
@@ -58,13 +59,21 @@ export const regionConfig: RegionConfig = {
 };
 
 export const buffConfig: BuffConfig = {
-  
-}
+  b1: {
+    ...makeBlankBuff("b1"),
+  },
+  b2: {
+    ...makeBlankBuff("b2"),
+  },
+  b3: {
+    ...makeBlankBuff("b3"),
+  },
+};
 
 export const gameConfig: GameConfig = {
   cardConfig,
   regionConfig,
-  buffConifg,
+  buffConfig,
 };
 
 export const initialP1: Player = {

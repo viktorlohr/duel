@@ -96,6 +96,7 @@ export type Player = {
 export type Buff = {
   buffId: BuffId;
   modifier:
+    | { kind: "grant-nothing-yet" }
     | { kind: "grant-additional-attack-point" }
     | { kind: "grant-arbitrary-attack-position" };
 };
