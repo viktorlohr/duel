@@ -7,7 +7,9 @@ export type Card = {
   grants: ActionGrant[];
 };
 
-export type Cost = Record<"coins" | AbilityId, number>;
+export type CostKey = "coins" | AbilityId;
+
+export type Cost = Record<CostKey, number>;
 
 export type ActionGrant =
   | {

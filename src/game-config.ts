@@ -20,7 +20,9 @@ export const cardConfig: CardConfig = {
     level: 1,
     cost: {
       ...blankCost,
-      a1: 1,
+      a1: 2,
+      a2: 3,
+      coins: 5,
     },
     grants: [
       { kind: "grant-attack", attackPoints: 1, possibleRegions: ["r1", "r2"] },
