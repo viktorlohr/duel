@@ -38,7 +38,7 @@ export function makeBlankPlayer(playerId: PlayerId): Player {
 }
 
 export const blankState: GameState = {
-  currentPlayer: "p1",
+  currPlayerId: "p1",
   cardsForSale: [],
   regionsForSale: [],
   players: {

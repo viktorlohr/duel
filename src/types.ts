@@ -64,7 +64,7 @@ export type GameAction =
   | AddCoinsAction;
 
 export type GameState = {
-  currentPlayer: PlayerId;
+  currPlayerId: PlayerId;
   cardsForSale: CardId[];
   regionsForSale: RegionId[];
   regions: Record<RegionId, RegionState>;

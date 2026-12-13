@@ -1,4 +1,4 @@
-import { createContext, Dispatch, useReducer } from "react";
+import { createContext, type Dispatch, useReducer } from "react";
 import CardsForSaleSection from "./components/cards-for-sale-section";
 import type { GameAction, GameError, GameState } from "./types";
 import { reduceGamestate } from "./pure-logic/reduce-game-state";
@@ -27,15 +27,19 @@ export default function App() {
   const [uiState, dispatch] = useReducer(reduceUiState, initialUiState);
 
   const state = uiState.state;
-  const currentPlayer = state.players[state.currentPlayer];
+  const currPlayer = state.players[state.currPlayerId];
 
   return (
     <DispatchContext value={dispatch}>
-      <h1>Current Player: {state.currentPlayer}</h1>
+      <h1>Current Player: {state.currPlayerId}</h1>
       <h1>Cards for sale:</h1>
       <CardsForSaleSection cardsForSale={state.cardsForSale} />
       <h1>Granted actions:</h1>
-      <ul></ul>
+      <ul>
+        {currPlayer.actionGrants.map((grant) => (
+          <li>{JSON.stringify(grant)}</li>
+        ))}
+      </ul>
     </DispatchContext>
   );
 }

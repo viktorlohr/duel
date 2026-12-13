@@ -10,7 +10,7 @@ import { handleBuyCard } from "./handle-purchase";
 
 const state: GameState = {
   ...blankState,
-  currentPlayer: "p1",
+  currPlayerId: "p1",
   cardsForSale: ["c1", "c2"],
   players: {
     ...blankState.players,
