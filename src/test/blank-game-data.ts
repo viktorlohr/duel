@@ -7,6 +7,8 @@ import type {
   GameState,
   Player,
   PlayerId,
+  Region,
+  RegionId,
 } from "../types";
 
 export const blankCost: Cost = {
@@ -78,3 +80,11 @@ export const someGrant: ActionGrant = {
   kind: "grant-bonus",
   bonusPoints: 1,
 };
+
+export function makeBlankRegion(regionId: RegionId): Region {
+  return {
+    regionId,
+    cost: { ...blankCost },
+    grants: [someGrant],
+  };
+}

@@ -67,11 +67,17 @@ export type GameState = {
   currentPlayer: PlayerId;
   cardsForSale: CardId[];
   regionsForSale: RegionId[];
-  regions: Record<RegionId, Region>;
+  regions: Record<RegionId, RegionState>;
   players: Record<PlayerId, Player>;
 };
 
 export type Region = {
+  regionId: RegionId;
+  cost: Cost;
+  grants: ActionGrant[];
+};
+
+export type RegionState = {
   ownedBy: PlayerId | undefined;
   attackedBy: { playerId: PlayerId; attackPoints: number } | undefined;
 };

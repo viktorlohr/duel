@@ -9,19 +9,19 @@ export function CardCard({ card }: CardCardProps) {
 
   return (
     <div>
-      <h3>Cost: </h3>
+      <h3>Cost </h3>
       <ul>
         {costKeys.map((_key) => {
           const val = card.cost[_key];
 
-          if (val === 0) return <></>;
-
-          return (
-            <li>
-              {_key}: {val}
-            </li>
-          );
+          return Array.from({ length: val }).map(() => <li>{_key}</li>);
         })}
+      </ul>
+      <h3>Grants </h3>
+      <ul>
+        {card.grants.map((grant) => (
+          <li>{JSON.stringify(grant)}</li>
+        ))}
       </ul>
     </div>
   );

@@ -1,5 +1,17 @@
-import { blankCost, makeBlankPlayer } from "./test/blank-game-data";
-import type { CardConfig, Player } from "./types";
+import {
+  blankCost,
+  blankState,
+  makeBlankPlayer,
+  makeBlankRegion,
+} from "./test/blank-game-data";
+import type {
+  BuffConfig,
+  CardConfig,
+  GameConfig,
+  GameState,
+  Player,
+  RegionConfig,
+} from "./types";
 
 export const cardConfig: CardConfig = {
   c1: {
@@ -33,7 +45,42 @@ export const cardConfig: CardConfig = {
   },
 };
 
+export const regionConfig: RegionConfig = {
+  r1: {
+    ...makeBlankRegion("r1"),
+  },
+  r2: {
+    ...makeBlankRegion("r2"),
+  },
+  r3: {
+    ...makeBlankRegion("r3"),
+  },
+};
+
+export const buffConfig: BuffConfig = {
+  
+}
+
+export const gameConfig: GameConfig = {
+  cardConfig,
+  regionConfig,
+  buffConifg,
+};
+
 export const initialP1: Player = {
   ...makeBlankPlayer("p1"),
   coins: 2,
+};
+export const initialP2: Player = {
+  ...makeBlankPlayer("p2"),
+  coins: 3,
+};
+
+export const initialState: GameState = {
+  ...blankState,
+  players: {
+    p1: initialP1,
+    p2: initialP2,
+  },
+  cardsForSale: ["c1", "c2", "c3"],
 };
