@@ -22,10 +22,10 @@ export const cardConfig: CardConfig = {
       ...blankCost,
       a1: 2,
       a2: 3,
-      coins: 5,
+      coins: 2,
     },
     grants: [
-      { kind: "grant-attack", attackPoints: 1, possibleRegions: ["r1", "r2"] },
+      { kind: "grant-attack", attackPoints: 3, possibleRegions: ["r1", "r2"] },
     ],
   },
   c2: {
@@ -34,17 +34,20 @@ export const cardConfig: CardConfig = {
     cost: {
       ...blankCost,
       coins: 1,
+      a1: 1,
+      a2: 1,
     },
-    grants: [{ kind: "grant-bonus", bonusPoints: 1 }],
+    grants: [{ kind: "grant-bonus", bonusPoints: 2 }],
   },
   c3: {
     cardId: "c3",
     level: 1,
     cost: {
       ...blankCost,
+      a2: 1,
       a3: 1,
     },
-    grants: [{ kind: "grant-abilities", abilities: ["a1", "a2", "a3"] }],
+    grants: [{ kind: "grant-abilities", abilities: ["a1", "a1"] }],
   },
 };
 

@@ -1,40 +1,105 @@
 import type { ReactNode } from "react";
-import type { Card, CostKey } from "../types";
-import { Flame, HandCoins, HatGlasses, Shield } from "lucide-react";
+import type { ActionGrant, Card, CostKey, RegionId } from "../types";
+import {
+  ArrowRight,
+  Flame,
+  HatGlasses,
+  Mountain,
+  Scale,
+  Shield,
+  Sprout,
+  Star,
+  MountainSnow,
+  Sword,
+  UserPlus,
+  ArrowLeft,
+  Coins,
+  Circle,
+  BicepsFlexed,
+} from "lucide-react";
 
 export type CardCardProps = {
   card: Card;
 };
 
 const abilitySymbols: Record<CostKey, ReactNode> = {
-  coins: <HandCoins />,
-  a1: <Shield />,
+  coins: <Coins />,
+  a1: <BicepsFlexed />,
   a2: <HatGlasses />,
   a3: <Flame />,
 };
 
+const regionSymbols: Record<RegionId, ReactNode> = {
+  r1: <MountainSnow />,
+  r2: <Sprout />,
+  r3: <Mountain />,
+  // r5: <Snow />,
+  // r4: <Volcano />,
+};
+
+function renderGrant(grant: ActionGrant) {
+  switch (grant.kind) {
+    case "grant-attack":
+      return (
+        <div className="flex gap-1 items-center">
+          <span>{regionSymbols[grant.possibleRegions[0]]}</span>
+          <span>
+            <ArrowLeft />
+          </span>
+          <span className="flex rounded-2xl p-2 shadow-xl bg-red-600 text-white">
+            {Array.from({ length: grant.attackPoints }).map(() => (
+              <Sword />
+            ))}
+          </span>
+          <span>
+            <ArrowRight />
+          </span>
+          <span>{regionSymbols[grant.possibleRegions[1]]}</span>
+        </div>
+      );
+    case "grant-bonus":
+      return (
+        <div className="flex gap-1">
+          {Array.from({ length: grant.bonusPoints }).map(() => (
+            <span className="rounded-full shadow-xl p-2 bg-sky-600 text-white">
+              <Circle />
+            </span>
+          ))}
+        </div>
+      );
+    case "grant-abilities":
+      return (
+        <div className="flex gap-1 ">
+          {grant.abilities.map((abilityId) => (
+            <span className="bg-slate-500 p-2 rounded text-white">
+              {abilitySymbols[abilityId]}
+            </span>
+          ))}
+        </div>
+      );
+    default:
+      return JSON.stringify(grant);
+  }
+}
+
 export function CardCard({ card }: CardCardProps) {
   return (
-    <div className="flex flex-col shadow-2xl gap-1 rounded-2xl p-5">
-      <div>
-        <h3 className="text-secondary">Costs</h3>
-        <ul className="flex flex-row gap-2">
-          {Object.entries(card.cost).map(([costKey, val]) =>
-            Array.from({ length: val }).map(() => (
-              <li>{abilitySymbols[costKey as CostKey]}</li>
-            )),
-          )}
-        </ul>
+    <div className="flex flex-col shadow-2xl gap-1 rounded-2xl p-5 w-full min-w-60 items-center">
+      <h3 className="text-secondary self-start">Grants </h3>
+      <div className="flex flex-col gap-1">
+        {card.grants.map((grant) => renderGrant(grant))}
       </div>
-      <div>
-        <h3 className="text-secondary">Grants </h3>
-        <ul>
-          {card.grants.map((grant) => (
-            <li>{JSON.stringify(grant, null, 2)}</li>
-          ))}
-        </ul>
-      </div>
-      <button>Purchase</button>
+      <h3 className="text-secondary self-start">Costs</h3>
+      <ul className="flex flex-row gap-1">
+        {Object.entries(card.cost).map(([costKey, val]) =>
+          Array.from({ length: val }).map(() => (
+            <li>{abilitySymbols[costKey as CostKey]}</li>
+          )),
+        )}
+      </ul>
+      <button className="shadow-2xl rounded-2xl p-2 bg-yellow-400 text-white text-shadow-xs font-bold w-auto mt-5">
+        Purchase
+      </button>
     </div>
   );
 }

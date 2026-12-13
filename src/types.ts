@@ -15,7 +15,7 @@ export type ActionGrant =
   | {
       kind: "grant-attack";
       attackPoints: number;
-      possibleRegions: RegionId[];
+      possibleRegions: [RegionId, RegionId];
     }
   | {
       kind: "grant-bonus";

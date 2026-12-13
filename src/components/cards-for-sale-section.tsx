@@ -10,7 +10,7 @@ export default function CardsForSaleSection({
   cardsForSale,
 }: CardsForSaleSectionProps) {
   return (
-    <div className="grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-3 ">
+    <div className="flex gap-3 ">
       {cardsForSale.map((cardId) => (
         <li>
           <CardCard card={cardConfig[cardId]} />
