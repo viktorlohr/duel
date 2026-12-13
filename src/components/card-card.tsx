@@ -8,21 +8,27 @@ export function CardCard({ card }: CardCardProps) {
   const costKeys = Object.keys(card.cost) as ("coins" | AbilityId)[];
 
   return (
-    <div>
-      <h3>Cost </h3>
-      <ul>
-        {costKeys.map((_key) => {
-          const val = card.cost[_key];
-
-          return Array.from({ length: val }).map(() => <li>{_key}</li>);
-        })}
-      </ul>
-      <h3>Grants </h3>
-      <ul>
-        {card.grants.map((grant) => (
-          <li>{JSON.stringify(grant)}</li>
-        ))}
-      </ul>
+    <div className="flex flex-col shadow-2xl gap-2 rounded-2xl p-5">
+      <div>
+        <h3>Cost </h3>
+        <ul>
+          {JSON.stringify(
+            Object.fromEntries(
+              Object.entries(card.cost).filter(([_key, val]) => val !== 0),
+            ),
+            null,
+            2,
+          )}
+        </ul>
+      </div>
+      <div>
+        <h3>Grants </h3>
+        <ul>
+          {card.grants.map((grant) => (
+            <li>{JSON.stringify(grant, null, 2)}</li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }

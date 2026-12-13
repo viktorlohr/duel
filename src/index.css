@@ -1,1 +1,27 @@
 @import "tailwindcss";
+
+body {
+  @apply mx-auto max-w-full p-10;
+}
+
+h1,
+h2,
+h3 {
+  @apply mt-5;
+}
+
+h1 {
+  @apply text-3xl;
+}
+
+h2 {
+  @apply text-2xl;
+}
+
+h3 {
+  @apply text-xl;
+}
+
+li {
+  list-style: none;
+}
