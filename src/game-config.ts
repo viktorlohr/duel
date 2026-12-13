@@ -85,7 +85,7 @@ export const initialP2: Player = {
   coins: 3,
 };
 
-export const initialState: GameState = {
+export const initialGameState: GameState = {
   ...blankState,
   players: {
     p1: initialP1,

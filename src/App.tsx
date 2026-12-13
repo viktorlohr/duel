@@ -1,33 +1,41 @@
-import { useReducer } from "react";
+import { createContext, Dispatch, useReducer } from "react";
 import CardsForSaleSection from "./components/cards-for-sale-section";
 import type { GameAction, GameError, GameState } from "./types";
 import { reduceGamestate } from "./pure-logic/reduce-game-state";
-import { gameConfig } from "./game-config";
+import { gameConfig, initialGameState } from "./game-config";
 
 export type UiState = {
-  gameState: GameState;
-  gameError: GameError | undefined;
+  state: GameState;
+  error: GameError | undefined;
 };
 
 export type UiReducer = (uiState: UiState, action: GameAction) => UiState;
 
+export const DispatchContext = createContext<Dispatch<GameAction>>(() => {});
+
 export default function App() {
-  const reduceReactState: UiReducer = (uiState, action) => {
-    const result = reduceGamestate(uiState.gameState, action, gameConfig);
+  const reduceUiState: UiReducer = (uiState, action) => {
+    const result = reduceGamestate(uiState.state, action, gameConfig);
 
     return result.ok
-      ? { gameState: result.value, gameError: undefined }
-      : { ...uiState, gameError: result.error };
+      ? { state: result.value, error: undefined }
+      : { ...uiState, error: result.error };
   };
 
-  
-  
+  const initialUiState = { state: initialGameState, error: undefined };
+
+  const [uiState, dispatch] = useReducer(reduceUiState, initialUiState);
+
+  const state = uiState.state;
+  const currentPlayer = state.players[state.currentPlayer];
 
   return (
-    <div>
-      <h1>
-        <CardsForSaleSection cardsForSale={} />
-      </h1>
-    </div>
+    <DispatchContext value={dispatch}>
+      <h1>Current Player: {state.currentPlayer}</h1>
+      <h1>Cards for sale:</h1>
+      <CardsForSaleSection cardsForSale={state.cardsForSale} />
+      <h1>Granted actions:</h1>
+      <ul></ul>
+    </DispatchContext>
   );
 }
