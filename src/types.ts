@@ -88,7 +88,7 @@ export type GameState = {
   currPlayerId: PlayerId;
   cardsForSale: CardId[];
   regionsForSale: RegionId[];
-  regions: Record<RegionId, RegionState>;
+  regionStates: Record<RegionId, RegionState>;
   players: Record<PlayerId, Player>;
 };
 

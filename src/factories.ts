@@ -53,7 +53,7 @@ export function makeBlankAbilites(): Record<AbilityId, number> {
   };
 }
 
-export function makeblankCost(): Cost {
+export function makeBlankCost(): Cost {
   return {
     coins: 0,
     ...makeBlankAbilites(),
@@ -74,6 +74,14 @@ export function makeBlankPlayer(playerId: PlayerId): Player {
   };
 }
 
+export function makeBlankRegionState(regionId: RegionId) {
+  return {
+    regionId,
+    ownedBy: undefined,
+    attackedBy: undefined,
+  };
+}
+
 export function makeBlankState(): GameState {
   return {
     currPlayerId: "p1",
@@ -83,19 +91,10 @@ export function makeBlankState(): GameState {
       p1: makeBlankPlayer("p1"),
       p2: makeBlankPlayer("p2"),
     },
-    regions: {
-      r1: {
-        ownedBy: undefined,
-        attackedBy: undefined,
-      },
-      r2: {
-        ownedBy: undefined,
-        attackedBy: undefined,
-      },
-      r3: {
-        ownedBy: undefined,
-        attackedBy: undefined,
-      },
+    regionStates: {
+      r1: makeBlankRegionState("r1"),
+      r2: makeBlankRegionState("r2"),
+      r3: makeBlankRegionState("r3"),
     },
   };
 }
@@ -113,7 +112,7 @@ export function makeBlankCard(cardId: CardId): Card {
     cardId,
     level: 1,
     cost: {
-      ...makeblankCost(),
+      ...makeBlankCost(),
     },
     grants: [],
   };
@@ -122,7 +121,7 @@ export function makeBlankCard(cardId: CardId): Card {
 export function makeBlankRegion(regionId: RegionId): Region {
   return {
     regionId,
-    cost: { ...makeblankCost() },
+    cost: { ...makeBlankCost() },
     grants: [],
   };
 }

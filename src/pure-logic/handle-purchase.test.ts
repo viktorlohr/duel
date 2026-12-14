@@ -1,5 +1,14 @@
 import type { BuyCardAction, CardConfig, GameState } from "../types";
-import { makeBlankState } from "../factories";
+import {
+  makeAbilityGrant,
+  makeBlankCard,
+  makeBlankCardConfig,
+  makeBlankCost,
+  makeBlankPlayer,
+  makeBlankState,
+  makeBonusGrant,
+  makeBuyCardAction,
+} from "../factories";
 import { handleBuyCard } from "./handle-purchase";
 
 const state: GameState = {
@@ -7,9 +16,9 @@ const state: GameState = {
   currPlayerId: "p1",
   cardsForSale: ["c1", "c2", "c3"],
   players: {
-    ...blankState.players,
+    ...makeBlankState().players,
     p1: {
-      ...blankState.players.p1,
+      ...makeBlankPlayer("p1"),
       coins: 2,
       abilities: {
         a1: 2,
@@ -20,19 +29,21 @@ const state: GameState = {
   },
 };
 
+const someGrant = makeBonusGrant(0);
+
 const cardConfig: CardConfig = {
-  ...makeBlankCardConfig,
+  ...makeBlankCardConfig(),
   c1: {
     ...makeBlankCard("c1"),
     cost: {
-      ...blankCost,
+      ...makeBlankCost(),
       a1: 99,
     },
   },
   c2: {
     ...makeBlankCard("c2"),
     cost: {
-      ...blankCost,
+      ...makeBlankCost(),
       a1: 2,
       a2: 3,
     },
@@ -40,30 +51,15 @@ const cardConfig: CardConfig = {
   },
   c3: {
     ...makeBlankCard("c3"),
-    grants: [
-      { kind: "grant-abilities", abilityIds: ["a1"] },
-      { kind: "grant-bonus", bonusPoints: 1 },
-    ],
+    grants: [makeAbilityGrant(["a1"]), makeBonusGrant(1)],
   },
 };
 
-const invalidAction2: BuyCardAction = {
-  performedBy: "p1",
-  kind: "buy-card",
-  cardId: "c1",
-};
+const invalidAction2 = makeBuyCardAction("c1", "p1");
 
-const invalidAction1: BuyCardAction = {
-  performedBy: "p1",
-  kind: "buy-card",
-  cardId: "c3",
-};
+const invalidAction1 = makeBuyCardAction("c3", "p1");
 
-const action: BuyCardAction = {
-  performedBy: "p1",
-  kind: "buy-card",
-  cardId: "c2",
-};
+const action = makeBuyCardAction("c2", "p1");
 
 describe("handleBuyCard", () => {
   it("rejects the purchase if the card is not for sale", () => {
@@ -129,11 +125,7 @@ describe("handleBuyCard", () => {
   it.todo("handles JokerAbilitys correctly");
 
   it.only("resolves grants without decision immediatly", () => {
-    const action: BuyCardAction = {
-      performedBy: "p1",
-      kind: "buy-card",
-      cardId: "c3",
-    };
+    const action = makeBuyCardAction("c3", "p1");
 
     const newStateResult = handleBuyCard(state, action, cardConfig);
     if (!newStateResult.ok) {
@@ -143,6 +135,7 @@ describe("handleBuyCard", () => {
 
     expect(newState.players.p1.actionGrants).toEqual([]);
     expect(newState.players.p1.abilities.a1).toEqual(3);
+
     expect(newState.players.p1.bonusPoints).toEqual(1);
   });
 });

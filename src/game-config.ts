@@ -1,10 +1,10 @@
 import {
-  blankCost,
-  blankState,
   makeBlankBuff,
+  makeBlankCost,
   makeBlankPlayer,
   makeBlankRegion,
-} from "./test/blank-game-data";
+  makeBlankState,
+} from "./factories";
 import type {
   BuffConfig,
   CardConfig,
@@ -19,35 +19,33 @@ export const cardConfig: CardConfig = {
     cardId: "c1",
     level: 1,
     cost: {
-      ...blankCost,
+      ...makeBlankCost(),
       a1: 2,
       a2: 3,
       coins: 2,
     },
-    grants: [
-      { kind: "grant-attack", attackPoints: 3, possibleRegions: ["r1", "r2"] },
-    ],
+    grants: [],
   },
   c2: {
     cardId: "c2",
     level: 1,
     cost: {
-      ...blankCost,
+      ...makeBlankCost(),
       coins: 1,
       a1: 1,
       a2: 1,
     },
-    grants: [{ kind: "grant-bonus", bonusPoints: 2 }],
+    grants: [],
   },
   c3: {
     cardId: "c3",
     level: 1,
     cost: {
-      ...blankCost,
+      ...makeBlankCost(),
       a2: 1,
       a3: 1,
     },
-    grants: [{ kind: "grant-abilities", abilityIds: ["a1", "a1"] }],
+    grants: [],
   },
 };
 
@@ -91,7 +89,7 @@ export const initialP2: Player = {
 };
 
 export const initialGameState: GameState = {
-  ...blankState,
+  ...makeBlankState(),
   players: {
     p1: initialP1,
     p2: initialP2,

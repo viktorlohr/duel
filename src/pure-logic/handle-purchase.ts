@@ -65,7 +65,8 @@ function tryResolveGrantsImmediately(player: Player): Player {
   let abilities = player.abilities;
   let bonusPoints = player.bonusPoints;
   let actionGrants: ActionGrant[] = [];
-  player.actionGrants.map((grant) => {
+
+  player.actionGrants.forEach((grant) => {
     switch (grant.kind) {
       case "grant-abilities":
         grant.abilityIds.forEach((id) => {
