@@ -1,5 +1,16 @@
 import type { Result } from "./result";
 
+export const ABILITY_IDS = ["a1", "a2", "a3"] as const;
+export type AbilityId = (typeof ABILITY_IDS)[number];
+export const REGION_IDS = ["r1", "r2", "r3"] as const;
+export type RegionId = (typeof REGION_IDS)[number];
+export const PLAYER_IDS = ["p1", "p2"] as const;
+export type PlayerId = (typeof PLAYER_IDS)[number];
+export const CARD_IDS = ["c1", "c2", "c3"] as const;
+export type CardId = (typeof CARD_IDS)[number];
+export const BUFF_IDS = ["b1", "b2", "b3"] as const;
+export type BuffId = (typeof BUFF_IDS)[number];
+
 export type Card = {
   cardId: CardId;
   level: number;
@@ -11,26 +22,34 @@ export type CostKey = "coins" | AbilityId;
 
 export type Cost = Record<CostKey, number>;
 
+export type ActionGrantBase = { grantId: string };
+
+export type AttackGrant = ActionGrantBase & {
+  kind: "grant-attack";
+  attackPoints: number;
+  possibleRegions: [RegionId, RegionId];
+};
+
+export type BonusGrant = ActionGrantBase & {
+  kind: "grant-bonus";
+  bonusPoints: number;
+};
+
+export type AbilityGrant = ActionGrantBase & {
+  kind: "grant-abilities";
+  abilityIds: AbilityId[];
+};
+
+export type DecisionGrant = ActionGrantBase & {
+  kind: "grant-decision";
+  possibleGrants: ActionGrant[];
+};
+
 export type ActionGrant =
-  | {
-      kind: "grant-attack";
-      attackPoints: number;
-      possibleRegions: [RegionId, RegionId];
-    }
-  | {
-      kind: "grant-bonus";
-      bonusPoints: number;
-    }
-  | {
-      kind: "grant-abilities";
-      abilities: AbilityId[];
-    }
-  | {
-      kind: "grant-decision";
-      possibleGrants: ActionGrant[];
-    };
+  AttackGrant | BonusGrant | AbilityGrant | DecisionGrant;
 
 export type GameActionBase = {
+  actionId: string;
   performedBy: PlayerId;
 };
 
@@ -69,7 +88,7 @@ export type GameState = {
   currPlayerId: PlayerId;
   cardsForSale: CardId[];
   regionsForSale: RegionId[];
-  regions: Record<RegionId, RegionState>;
+  regionStates: Record<RegionId, RegionState>;
   players: Record<PlayerId, Player>;
 };
 
@@ -104,12 +123,6 @@ export type Buff = {
 };
 
 export type JokerAbility = AbilityId[]; // represents choices
-
-export type AbilityId = "a1" | "a2" | "a3";
-export type RegionId = "r1" | "r2" | "r3";
-export type PlayerId = "p1" | "p2";
-export type CardId = "c1" | "c2" | "c3";
-export type BuffId = "b1" | "b2" | "b3";
 
 export type GameResult = Result<GameState>;
 
