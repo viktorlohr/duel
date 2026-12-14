@@ -24,6 +24,14 @@ export function handleBuyCard(
   const cost = card.cost;
   const coinCost = calculateCoinCost(player, cost);
 
+  const grant = player.actionGrants.find((grant) => grant.kind === "buy-card");
+  if (!grant) {
+    return err("player-was-not-granted-to-buy-card");
+  }
+  const otherGrants = player.actionGrants.filter(
+    (g) => g.grantId !== grant.grantId,
+  );
+
   if (!state.cardsForSale.includes(action.cardId)) {
     return err("not-for-sale");
   }
@@ -36,7 +44,7 @@ export function handleBuyCard(
   const updatedPlayer = tryResolveGrantsImmediately({
     ...player,
     coins: player.coins - coinCost,
-    actionGrants: [...card.grants, ...player.actionGrants],
+    actionGrants: [...card.grants, ...otherGrants],
     playedCards: [cardId, ...player.playedCards],
   });
 

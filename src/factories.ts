@@ -16,6 +16,8 @@ import type {
   Region,
   BuyCardAction,
   DecisionGrant,
+  GameConfig,
+  BuyCardGrant,
 } from "./types";
 
 export function makeAttackGrant(
@@ -121,6 +123,14 @@ export function makeBlankCardConfig(): CardConfig {
   };
 }
 
+export function makeBlankGameConfig(): GameConfig {
+  return {
+    cardConfig: makeBlankCardConfig(),
+    // regionConfig: makeBlankRegionConfig(),
+    // buffConifg: ...
+  };
+}
+
 export function makeBlankCard(cardId: CardId): Card {
   return {
     cardId,
@@ -159,4 +169,8 @@ export function makeBuyCardAction(
     cardId,
     performedBy,
   };
+}
+
+export function makeBuyCardGrant(): BuyCardGrant {
+  return { grantId: crypto.randomUUID(), kind: "buy-card" };
 }

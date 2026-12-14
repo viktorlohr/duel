@@ -7,10 +7,25 @@ export function reduceGamestate(
   action: GameAction,
   config: GameConfig,
 ): GameResult {
+  const currPlayer = state.players[state.currPlayerId];
+
+  if (
+    !currPlayer.actionGrants.some((grant) => grant.grantId === action.actionId)
+  ) {
+    return err("action-was-not-granted");
+  }
+
+  let newStateResult: GameResult;
   switch (action.kind) {
     case "buy-card":
-      return handleBuyCard(state, action, config.cardConfig);
+      newStateResult = handleBuyCard(state, action, config.cardConfig);
+      break;
     default:
-      return err("unknown-command");
+      newStateResult = err("unknown-command");
   }
+
+  if (!newStateResult.ok) {
+    return newStateResult;
+  }
+  const result = newStateResult.value;
 }

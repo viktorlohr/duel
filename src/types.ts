@@ -45,8 +45,12 @@ export type DecisionGrant = ActionGrantBase & {
   possibleGrants: ActionGrant[];
 };
 
+export type BuyCardGrant = ActionGrantBase & {
+  kind: "buy-card";
+};
+
 export type ActionGrant =
-  AttackGrant | BonusGrant | AbilityGrant | DecisionGrant;
+  BuyCardGrant | AttackGrant | BonusGrant | AbilityGrant | DecisionGrant;
 
 export type GameActionBase = {
   actionId: string;
@@ -127,7 +131,12 @@ export type JokerAbility = AbilityId[]; // represents choices
 export type GameResult = Result<GameState>;
 
 export type GameError =
-  "not-enough-coins" | "not-for-sale" | "unknown-command" | "not-implemented";
+  | "action-not-performed-by-current-player"
+  | "player-was-not-granted-to-buy-card"
+  | "not-enough-coins"
+  | "not-for-sale"
+  | "unknown-command"
+  | "not-implemented";
 
 export type CardConfig = Record<CardId, Card>;
 export type RegionConfig = Record<RegionId, Region>;
@@ -135,6 +144,6 @@ export type BuffConfig = Record<BuffId, Buff>;
 
 export type GameConfig = {
   cardConfig: CardConfig;
-  regionConfig: RegionConfig;
-  buffConfig: BuffConfig;
+  // regionConfig: RegionConfig;
+  // buffConfig: BuffConfig;
 };
