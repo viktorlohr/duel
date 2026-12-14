@@ -1,0 +1,136 @@
+import type {
+  AbilityGrant,
+  AbilityId,
+  ActionGrant,
+  BonusGrant,
+  RegionId,
+  Buff,
+  BuffId,
+  Card,
+  CardConfig,
+  CardId,
+  Cost,
+  GameState,
+  Player,
+  PlayerId,
+  Region,
+} from "./types";
+
+export function makeAttackGrant(
+  possibleRegions: [RegionId, RegionId],
+  attackPoints: number,
+): ActionGrant {
+  return {
+    grantId: crypto.randomUUID(),
+    kind: "grant-attack",
+    possibleRegions,
+    attackPoints,
+  };
+}
+
+export function makeAbilityGrant(abilityIds: AbilityId[]): AbilityGrant {
+  return {
+    grantId: crypto.randomUUID(),
+    kind: "grant-abilities",
+    abilityIds,
+  };
+}
+
+export function makeBonusGrant(bonusPoints: number): BonusGrant {
+  return {
+    grantId: crypto.randomUUID(),
+    kind: "grant-bonus",
+    bonusPoints,
+  };
+}
+
+export function makeBlankAbilites(): Record<AbilityId, number> {
+  return {
+    a1: 0,
+    a2: 0,
+    a3: 0,
+  };
+}
+
+export function makeblankCost(): Cost {
+  return {
+    coins: 0,
+    ...makeBlankAbilites(),
+  };
+}
+export function makeBlankPlayer(playerId: PlayerId): Player {
+  return {
+    playerId,
+    coins: 0,
+    abilities: {
+      ...makeBlankAbilites(),
+    },
+    jokerAbilities: [],
+    bonusPoints: 2,
+    buffs: [],
+    actionGrants: [],
+    playedCards: [],
+  };
+}
+
+export function makeBlankState(): GameState {
+  return {
+    currPlayerId: "p1",
+    cardsForSale: [],
+    regionsForSale: [],
+    players: {
+      p1: makeBlankPlayer("p1"),
+      p2: makeBlankPlayer("p2"),
+    },
+    regions: {
+      r1: {
+        ownedBy: undefined,
+        attackedBy: undefined,
+      },
+      r2: {
+        ownedBy: undefined,
+        attackedBy: undefined,
+      },
+      r3: {
+        ownedBy: undefined,
+        attackedBy: undefined,
+      },
+    },
+  };
+}
+
+export function makeBlankCardConfig(): CardConfig {
+  return {
+    c1: makeBlankCard("c1"),
+    c2: makeBlankCard("c2"),
+    c3: makeBlankCard("c3"),
+  };
+}
+
+export function makeBlankCard(cardId: CardId): Card {
+  return {
+    cardId,
+    level: 1,
+    cost: {
+      ...makeblankCost(),
+    },
+    grants: [],
+  };
+}
+
+export function makeBlankRegion(regionId: RegionId): Region {
+  return {
+    regionId,
+    cost: { ...makeblankCost() },
+    grants: [],
+  };
+}
+
+export function makeBlankBuff(buffId: BuffId): Buff {
+  return {
+    buffId,
+    modifier: {
+      kind: "grant-nothing-yet",
+    },
+  };
+}

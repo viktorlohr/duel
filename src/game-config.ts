@@ -47,7 +47,7 @@ export const cardConfig: CardConfig = {
       a2: 1,
       a3: 1,
     },
-    grants: [{ kind: "grant-abilities", abilities: ["a1", "a1"] }],
+    grants: [{ kind: "grant-abilities", abilityIds: ["a1", "a1"] }],
   },
 };
 

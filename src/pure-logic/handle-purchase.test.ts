@@ -11,7 +11,7 @@ import { handleBuyCard } from "./handle-purchase";
 const state: GameState = {
   ...blankState,
   currPlayerId: "p1",
-  cardsForSale: ["c1", "c2"],
+  cardsForSale: ["c1", "c2", "c3"],
   players: {
     ...blankState.players,
     p1: {
@@ -43,6 +43,13 @@ const cardConfig: CardConfig = {
       a2: 3,
     },
     grants: [someGrant],
+  },
+  c3: {
+    ...makeBlankCard("c3"),
+    grants: [
+      { kind: "grant-abilities", abilityIds: ["a1"] },
+      { kind: "grant-bonus", bonusPoints: 1 },
+    ],
   },
 };
 
@@ -126,4 +133,22 @@ describe("handleBuyCard", () => {
     expect(newState.players.p2).toEqual(state.players.p2);
   });
   it.todo("handles JokerAbilitys correctly");
+
+  it.only("resolves grants without decision immediatly", () => {
+    const action: BuyCardAction = {
+      performedBy: "p1",
+      kind: "buy-card",
+      cardId: "c3",
+    };
+
+    const newStateResult = handleBuyCard(state, action, cardConfig);
+    if (!newStateResult.ok) {
+      throw new Error("should be ok. Msg: " + newStateResult.error);
+    }
+    const newState = newStateResult.value;
+
+    expect(newState.players.p1.actionGrants).toEqual([]);
+    expect(newState.players.p1.abilities.a1).toEqual(3);
+    expect(newState.players.p1.bonusPoints).toEqual(1);
+  });
 });

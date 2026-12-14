@@ -11,26 +11,34 @@ export type CostKey = "coins" | AbilityId;
 
 export type Cost = Record<CostKey, number>;
 
+export type ActionGrantBase = { grantId: string };
+
+export type AttackGrant = ActionGrantBase & {
+  kind: "grant-attack";
+  attackPoints: number;
+  possibleRegions: [RegionId, RegionId];
+};
+
+export type BonusGrant = ActionGrantBase & {
+  kind: "grant-bonus";
+  bonusPoints: number;
+};
+
+export type AbilityGrant = ActionGrantBase & {
+  kind: "grant-abilities";
+  abilityIds: AbilityId[];
+};
+
+export type DecisionGrant = ActionGrantBase & {
+  kind: "grant-decision";
+  possibleGrants: ActionGrant[];
+};
+
 export type ActionGrant =
-  | {
-      kind: "grant-attack";
-      attackPoints: number;
-      possibleRegions: [RegionId, RegionId];
-    }
-  | {
-      kind: "grant-bonus";
-      bonusPoints: number;
-    }
-  | {
-      kind: "grant-abilities";
-      abilities: AbilityId[];
-    }
-  | {
-      kind: "grant-decision";
-      possibleGrants: ActionGrant[];
-    };
+  AttackGrant | BonusGrant | AbilityGrant | DecisionGrant;
 
 export type GameActionBase = {
+  actionId: string;
   performedBy: PlayerId;
 };
 

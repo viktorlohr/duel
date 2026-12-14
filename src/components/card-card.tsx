@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { type ReactNode } from "react";
 import type { ActionGrant, Card, CostKey, RegionId } from "../types";
 import {
   ArrowRight,
@@ -13,6 +13,7 @@ import {
   Coins,
   Circle,
 } from "lucide-react";
+import { useUiState } from "../App";
 
 export type CardCardProps = {
   card: Card;
@@ -66,7 +67,7 @@ function renderGrant(grant: ActionGrant) {
     case "grant-abilities":
       return (
         <div className="flex gap-1 ">
-          {grant.abilities.map((abilityId) => (
+          {grant.abilityIds.map((abilityId) => (
             <span className="bg-slate-500 p-2 rounded text-white">
               {abilitySymbols[abilityId]}
             </span>
@@ -79,6 +80,8 @@ function renderGrant(grant: ActionGrant) {
 }
 
 export function CardCard({ card }: CardCardProps) {
+  const [uiState, dispatch] = useUiState();
+
   return (
     <div className="flex flex-col shadow-2xl gap-1 rounded-2xl p-5 w-full min-w-60 items-center">
       <h3 className="text-secondary self-start">Grants </h3>
@@ -93,7 +96,16 @@ export function CardCard({ card }: CardCardProps) {
           )),
         )}
       </ul>
-      <button className="shadow-2xl rounded-2xl p-2 bg-yellow-400 text-white text-shadow-xs font-bold w-auto mt-5">
+      <button
+        onClick={() =>
+          dispatch({
+            kind: "buy-card",
+            cardId: card.cardId,
+            performedBy: uiState.state.currPlayerId,
+          })
+        }
+        className="shadow-2xl rounded-2xl p-2 bg-yellow-400 text-white text-shadow-xs font-bold w-auto mt-5"
+      >
         Purchase
       </button>
     </div>
