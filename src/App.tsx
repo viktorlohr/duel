@@ -11,7 +11,7 @@ export type UiState = {
 
 export type UiReducer = (uiState: UiState, action: GameAction) => UiState;
 
-export type UiContextType = [UiState, Dispatch<GameAction>];
+export type UiContextType = [GameState, Dispatch<GameAction>];
 
 export const UiContext = createContext<UiContextType | undefined>(undefined);
 
@@ -39,7 +39,7 @@ export default function App() {
   const state = uiState.state;
 
   return (
-    <UiContext value={[uiState, dispatch]}>
+    <UiContext value={[uiState.state, dispatch]}>
       <h1 className="text-xl">Errors: {JSON.stringify(uiState.error)}</h1>
       <h1 className="text-xl">Current Player: {state.currPlayerId}</h1>
       <h1>Cards for sale:</h1>

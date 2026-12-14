@@ -1,15 +1,9 @@
 import type { BuyCardAction, CardConfig, GameState } from "../types";
-import {
-  someGrant,
-  blankCardConfig,
-  blankCost,
-  blankState,
-  makeBlankCard,
-} from "../test/blank-game-data";
+import { makeBlankState } from "../factories";
 import { handleBuyCard } from "./handle-purchase";
 
 const state: GameState = {
-  ...blankState,
+  ...makeBlankState(),
   currPlayerId: "p1",
   cardsForSale: ["c1", "c2", "c3"],
   players: {
@@ -27,7 +21,7 @@ const state: GameState = {
 };
 
 const cardConfig: CardConfig = {
-  ...blankCardConfig,
+  ...makeBlankCardConfig,
   c1: {
     ...makeBlankCard("c1"),
     cost: {

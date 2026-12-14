@@ -14,6 +14,7 @@ import type {
   Player,
   PlayerId,
   Region,
+  BuyCardAction,
 } from "./types";
 
 export function makeAttackGrant(
@@ -132,5 +133,17 @@ export function makeBlankBuff(buffId: BuffId): Buff {
     modifier: {
       kind: "grant-nothing-yet",
     },
+  };
+}
+
+export function makeBuyCardAction(
+  cardId: CardId,
+  performedBy: PlayerId,
+): BuyCardAction {
+  return {
+    actionId: crypto.randomUUID(),
+    kind: "buy-card",
+    cardId,
+    performedBy,
   };
 }

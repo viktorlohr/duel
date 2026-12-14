@@ -1,19 +1,15 @@
 import { ok } from "../result";
 import { err } from "../result";
+
 import {
-  blankAbilities,
-  blankState,
-  makeBlankPlayer,
-} from "../test/blank-game-data";
-import type {
-  AbilityId,
-  ActionGrant,
-  BuyCardAction,
-  CardConfig,
-  Cost,
-  GameResult,
-  GameState,
-  Player,
+  type AbilityId,
+  type ActionGrant,
+  type BuyCardAction,
+  type CardConfig,
+  type Cost,
+  type GameResult,
+  type GameState,
+  type Player,
 } from "../types";
 
 export function handleBuyCard(
@@ -36,7 +32,7 @@ export function handleBuyCard(
     return err("not-enough-coins");
   }
 
-  const updatedPlayer = tryResolveGrantsImmediatly({
+  const updatedPlayer = tryResolveGrantsImmediately({
     ...player,
     coins: player.coins - coinCost,
     actionGrants: [...card.grants, ...player.actionGrants],
@@ -65,12 +61,24 @@ function calculateCoinCost(player: Player, cost: Cost): number {
   return cost.coins + missing;
 }
 
-function tryResolveGrantsImmediatly(player: Player): Player {
-  const grants = player.actionGrants;
-
-  grants.map((grant) => {
+function tryResolveGrantsImmediately(player: Player): Player {
+  let abilities = player.abilities;
+  let bonusPoints = player.bonusPoints;
+  let actionGrants: ActionGrant[] = [];
+  player.actionGrants.map((grant) => {
     switch (grant.kind) {
-      case "grant-abilities": 
+      case "grant-abilities":
+        grant.abilityIds.forEach((id) => {
+          abilities[id] += 1;
+        });
+        break;
+      case "grant-bonus":
+        bonusPoints += grant.bonusPoints;
+        break;
+      default:
+        actionGrants.push(grant);
     }
   });
+
+  return { ...player, abilities, bonusPoints, actionGrants };
 }

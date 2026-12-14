@@ -14,6 +14,7 @@ import {
   Circle,
 } from "lucide-react";
 import { useUiState } from "../App";
+import { makeBuyCardAction } from "../factories";
 
 export type CardCardProps = {
   card: Card;
@@ -80,7 +81,7 @@ function renderGrant(grant: ActionGrant) {
 }
 
 export function CardCard({ card }: CardCardProps) {
-  const [uiState, dispatch] = useUiState();
+  const [state, dispatch] = useUiState();
 
   return (
     <div className="flex flex-col shadow-2xl gap-1 rounded-2xl p-5 w-full min-w-60 items-center">
@@ -98,11 +99,7 @@ export function CardCard({ card }: CardCardProps) {
       </ul>
       <button
         onClick={() =>
-          dispatch({
-            kind: "buy-card",
-            cardId: card.cardId,
-            performedBy: uiState.state.currPlayerId,
-          })
+          dispatch(makeBuyCardAction(card.cardId, state.currPlayerId))
         }
         className="shadow-2xl rounded-2xl p-2 bg-yellow-400 text-white text-shadow-xs font-bold w-auto mt-5"
       >
