@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 body {
-  @apply mx-auto max-w-full p-10;
+  @apply mx-auto max-w-200 p-10;
 }
 
 li {

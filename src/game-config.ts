@@ -5,6 +5,8 @@ import {
   makeBlankPlayer,
   makeBlankState,
   makeBonusGrant,
+  makeBuyCardAction,
+  makeBuyCardGrant,
 } from "./factories";
 import type { CardConfig, GameConfig, GameState, Player } from "./types";
 
@@ -76,6 +78,7 @@ export const gameConfig: GameConfig = {
 export const initialP1: Player = {
   ...makeBlankPlayer("p1"),
   coins: 2,
+  actionGrants: [makeBuyCardGrant()],
 };
 export const initialP2: Player = {
   ...makeBlankPlayer("p2"),
