@@ -2,7 +2,7 @@ import type { ActionGrant, Card, CostKey } from "../types";
 import { ArrowRight, Sword, ArrowLeft, Circle } from "lucide-react";
 import { useUiState } from "../App";
 import { makeBuyCardAction } from "../factories";
-import { costSymbols, regionSymbols } from "./constants";
+import { COST_SYMBOLS, REGION_SYMBOLS } from "./constants";
 
 export type CardCardProps = {
   card: Card;
@@ -13,7 +13,7 @@ function renderGrant(grant: ActionGrant) {
     case "grant-attack":
       return (
         <div className="flex gap-1 items-center">
-          <span>{regionSymbols[grant.possibleRegions[0]]}</span>
+          <span>{REGION_SYMBOLS[grant.possibleRegions[0]]}</span>
           <span>
             <ArrowLeft />
           </span>
@@ -25,7 +25,7 @@ function renderGrant(grant: ActionGrant) {
           <span>
             <ArrowRight />
           </span>
-          <span>{regionSymbols[grant.possibleRegions[1]]}</span>
+          <span>{REGION_SYMBOLS[grant.possibleRegions[1]]}</span>
         </div>
       );
     case "grant-bonus":
@@ -41,7 +41,7 @@ function renderGrant(grant: ActionGrant) {
     case "grant-abilities":
       return (
         <div className="flex gap-1 ">
-          {grant.abilityIds.map((abilityId) => costSymbols[abilityId])}
+          {grant.abilityIds.map((abilityId) => COST_SYMBOLS[abilityId])}
         </div>
       );
     default:
@@ -62,7 +62,7 @@ export function CardCard({ card }: CardCardProps) {
       <ul className="flex flex-wrap justify-center gap-1">
         {Object.entries(card.cost).map(([costKey, val]) =>
           Array.from({ length: val }).map(() => (
-            <li>{costSymbols[costKey as CostKey]}</li>
+            <li>{COST_SYMBOLS[costKey as CostKey]}</li>
           )),
         )}
       </ul>

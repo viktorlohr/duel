@@ -10,7 +10,8 @@ import type { GameAction, GameError, GameState, PlayerId } from "./types";
 import { reduceGamestate } from "./pure-logic/reduce-game-state";
 import { gameConfig, initialGameState } from "./game-config";
 import { Circle, Coins, FaceAngry, FaceSlightlySmiling } from "lucide-react";
-import { costSymbols } from "./components/constants";
+import { COST_SYMBOLS } from "./components/constants";
+import { PlayerDashboard } from "./components/player-dashboard";
 
 export type UiState = {
   state: GameState;
@@ -81,23 +82,8 @@ export default function App() {
         <CardsForSaleSection cardsForSale={state.cardsForSale} />
 
         <div className="grid grid-cols-2 gap-3">
-          <div className="rounded shadow bg-white p-2 flex flex-col gap-5">
-            <h1 className="text-xl mb-1 flex self-center">
-              {playerSymbols.p2}
-            </h1>
-            <div className="flex gap-2 flex-wrap ">
-              {Array.from({ length: player1.coins }).map(
-                () => costSymbols.coins,
-              )}
-            </div>
-            <div className="flex gap-2 flex-wrap"></div>
-          </div>
-          <div className="bg-black rounded shadow text-white p-2">
-            <h1 className="text-xl mb-2 flex justify-center">
-              {playerSymbols.p1}
-            </h1>
-            <div>{JSON.stringify(state.players.p1, null, 2)}</div>
-          </div>
+          <PlayerDashboard player={state.players.p2} />
+          <PlayerDashboard player={state.players.p1} />
         </div>
         {uiState.error && (
           <div className="mt-5 rounded shadow flex justify-center p-2 bg-red-900 text-white">
