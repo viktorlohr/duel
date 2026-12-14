@@ -1,16 +1,41 @@
 import type { GameAction, GameConfig, GameResult, GameState } from "../types";
-import { err } from "../result";
+import { err, ok } from "../result";
 import { handleBuyCard } from "./handle-purchase";
+import { makeBuyCardGrant } from "../factories";
 
 export function reduceGamestate(
   state: GameState,
   action: GameAction,
   config: GameConfig,
 ): GameResult {
+  if (action.performedBy !== state.currPlayerId) {
+    return err("action-not-performed-by-current-player");
+  }
+  let newStateResult: GameResult;
   switch (action.kind) {
     case "buy-card":
-      return handleBuyCard(state, action, config.cardConfig);
+      newStateResult = handleBuyCard(state, action, config.cardConfig);
+      break;
+
+    case "empty-action":
+      newStateResult = ok(state);
+      break;
     default:
-      return err("unknown-command");
+      newStateResult = err("unknown-command");
   }
+
+  if (!newStateResult.ok) {
+    return newStateResult;
+  }
+  let newState = newStateResult.value;
+
+  const currentPlayer = newState.players[newState.currPlayerId];
+  if (currentPlayer.actionGrants.length === 0) {
+    newState.currPlayerId = newState.currPlayerId === "p1" ? "p2" : "p1";
+    newState.players[newState.currPlayerId].actionGrants.push(
+      makeBuyCardGrant(),
+    );
+  }
+
+  return ok(newState);
 }
