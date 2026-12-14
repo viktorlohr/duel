@@ -1,1 +1,13 @@
 @import "tailwindcss";
+
+body {
+  @apply mx-auto max-w-full p-10;
+}
+
+li {
+  list-style: none;
+}
+
+.text-secondary {
+  @apply text-xs text-slate-600 mt-2;
+}
