@@ -2,7 +2,7 @@ import { ok } from "../result";
 import { err } from "../result";
 
 import {
-  type AbilityId,
+  ABILITY_IDS,
   type ActionGrant,
   type BuyCardAction,
   type CardConfig,
@@ -28,6 +28,7 @@ export function handleBuyCard(
     return err("not-for-sale");
   }
 
+  console.log(coinCost);
   if (coinCost > player.coins) {
     return err("not-enough-coins");
   }
@@ -48,10 +49,8 @@ export function handleBuyCard(
 }
 
 function calculateCoinCost(player: Player, cost: Cost): number {
-  const abilityIds = Object.keys(player.abilities) as AbilityId[];
-
   let missing = 0;
-  abilityIds.forEach((id) => {
+  ABILITY_IDS.forEach((id) => {
     const difference = cost[id] - player.abilities[id];
     if (difference > 0) {
       missing += difference;

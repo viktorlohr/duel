@@ -15,6 +15,7 @@ import type {
   PlayerId,
   Region,
   BuyCardAction,
+  DecisionGrant,
 } from "./types";
 
 export function makeAttackGrant(
@@ -45,6 +46,16 @@ export function makeBonusGrant(bonusPoints: number): BonusGrant {
   };
 }
 
+export function makeDecisionGrant(
+  possibleGrants: ActionGrant[],
+): DecisionGrant {
+  return {
+    grantId: crypto.randomUUID(),
+    kind: "grant-decision",
+    possibleGrants,
+  };
+}
+
 export function makeBlankAbilites(): Record<AbilityId, number> {
   return {
     a1: 0,
@@ -67,11 +78,15 @@ export function makeBlankPlayer(playerId: PlayerId): Player {
       ...makeBlankAbilites(),
     },
     jokerAbilities: [],
-    bonusPoints: 2,
+    bonusPoints: 0,
     buffs: [],
     actionGrants: [],
     playedCards: [],
   };
+}
+
+export function makeBlankPlayers(): Record<PlayerId, Player> {
+  return { p1: makeBlankPlayer("p1"), p2: makeBlankPlayer("p2") };
 }
 
 export function makeBlankRegionState(regionId: RegionId) {
@@ -88,8 +103,7 @@ export function makeBlankState(): GameState {
     cardsForSale: [],
     regionsForSale: [],
     players: {
-      p1: makeBlankPlayer("p1"),
-      p2: makeBlankPlayer("p2"),
+      ...makeBlankPlayers(),
     },
     regionStates: {
       r1: makeBlankRegionState("r1"),

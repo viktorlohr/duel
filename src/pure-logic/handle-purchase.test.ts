@@ -1,20 +1,23 @@
-import type { BuyCardAction, CardConfig, GameState } from "../types";
+import type { CardConfig, GameState } from "../types";
 import {
-  makeAbilityGrant,
   makeBlankCard,
   makeBlankCardConfig,
   makeBlankCost,
   makeBlankPlayer,
   makeBlankState,
-  makeBonusGrant,
+  makeDecisionGrant,
   makeBuyCardAction,
+  makeBlankPlayers,
+  makeBonusGrant,
+  makeAbilityGrant,
+  makeBlankAbilites,
 } from "../factories";
 import { handleBuyCard } from "./handle-purchase";
 
 const state: GameState = {
   ...makeBlankState(),
   currPlayerId: "p1",
-  cardsForSale: ["c1", "c2", "c3"],
+  cardsForSale: ["c1", "c2"],
   players: {
     ...makeBlankState().players,
     p1: {
@@ -29,7 +32,7 @@ const state: GameState = {
   },
 };
 
-const someGrant = makeBonusGrant(0);
+const someGrant = makeDecisionGrant([]);
 
 const cardConfig: CardConfig = {
   ...makeBlankCardConfig(),
@@ -48,10 +51,6 @@ const cardConfig: CardConfig = {
       a2: 3,
     },
     grants: [someGrant],
-  },
-  c3: {
-    ...makeBlankCard("c3"),
-    grants: [makeAbilityGrant(["a1"]), makeBonusGrant(1)],
   },
 };
 
@@ -122,10 +121,31 @@ describe("handleBuyCard", () => {
 
     expect(newState.players.p2).toEqual(state.players.p2);
   });
-  it.todo("handles JokerAbilitys correctly");
-
-  it.only("resolves grants without decision immediatly", () => {
-    const action = makeBuyCardAction("c3", "p1");
+  // TODO: Add the other "immediate grant kinds" when they are implemented
+  it("resolves grants without decision immediatley", () => {
+    const state: GameState = {
+      ...makeBlankState(),
+      cardsForSale: ["c1"],
+      players: {
+        ...makeBlankPlayers(),
+        p1: {
+          ...makeBlankPlayer("p1"),
+          abilities: {
+            ...makeBlankAbilites(),
+            a1: 1,
+          },
+          bonusPoints: 1,
+        },
+      },
+    };
+    const cardConfig = {
+      ...makeBlankCardConfig(),
+      c1: {
+        ...makeBlankCard("c1"),
+        grants: [makeBonusGrant(1), makeAbilityGrant(["a1", "a1"])],
+      },
+    };
+    const action = makeBuyCardAction("c1", "p1");
 
     const newStateResult = handleBuyCard(state, action, cardConfig);
     if (!newStateResult.ok) {
@@ -136,6 +156,8 @@ describe("handleBuyCard", () => {
     expect(newState.players.p1.actionGrants).toEqual([]);
     expect(newState.players.p1.abilities.a1).toEqual(3);
 
-    expect(newState.players.p1.bonusPoints).toEqual(1);
+    expect(newState.players.p1.bonusPoints).toEqual(2);
   });
+
+  it.todo("handles JokerAbilitys correctly");
 });
