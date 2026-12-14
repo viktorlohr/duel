@@ -11,10 +11,26 @@ import type { CostKey, RegionId } from "../types";
 import type { ReactNode } from "react";
 
 export const costSymbols: Record<CostKey, ReactNode> = {
-  coins: <Coins />,
-  a1: <Shield />,
-  a2: <HatGlasses />,
-  a3: <Flame />,
+  coins: (
+    <span className="flex justify-center p-2 bg-amber-400 text-white rounded-full shadow">
+      <Coins />
+    </span>
+  ),
+  a1: (
+    <span className="flex justify-center p-2 bg-cyan-500 text-white rounded-full shadow">
+      <Shield />
+    </span>
+  ),
+  a2: (
+    <span className="flex justify-center p-2 bg-slate-700 text-white rounded-full shadow">
+      <HatGlasses />
+    </span>
+  ),
+  a3: (
+    <span className="flex justify-center p-2 bg-orange-500 text-white rounded-full shadow">
+      <Flame />
+    </span>
+  ),
 };
 export const regionSymbols: Record<RegionId, ReactNode> = {
   r1: <MountainSnow />,

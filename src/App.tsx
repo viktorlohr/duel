@@ -10,6 +10,7 @@ import type { GameAction, GameError, GameState, PlayerId } from "./types";
 import { reduceGamestate } from "./pure-logic/reduce-game-state";
 import { gameConfig, initialGameState } from "./game-config";
 import { Circle, Coins, FaceAngry, FaceSlightlySmiling } from "lucide-react";
+import { costSymbols } from "./components/constants";
 
 export type UiState = {
   state: GameState;
@@ -54,24 +55,24 @@ export default function App() {
       <UiContext value={[uiState.state, dispatch]}>
         <div className="flex justify-center ">
           <h1
-            className={`text-2xl rounded shadow p-2 flex items-center gap-2 *:
-              ${state.currPlayerId === "p1" ? "bg-black text-white" : ""}
+            className={`text-2xl rounded shadow   p-2 flex items-center gap-2 *:
+              ${state.currPlayerId === "p1" ? "bg-black text-white" : "bg-white"}
               `}
           >
             Current Player: {playerSymbols[state.currPlayerId]}
           </h1>
         </div>
         <div className="flex flex-col gap-2">
-          <div className="rounded-4xl shadow flex gap-2 p-2 min-h-10">
+          <div className="rounded-4xl shadow flex gap-2 p-2 min-h-10 bg-white">
             {Array.from({ length: state.players.p2.bonusPoints }).map(() => (
-              <span className="rounded-full shadow-xl p-2 bg-sky-600 text-white">
+              <span className="rounded-full  shadow-xl p-2 bg-sky-600 text-white">
                 <Circle />
               </span>
             ))}
           </div>
-          <div className="rounded-4xl shadow bg-black grid grid-cols-12 gap-2 p-2 min-h-10">
+          <div className="rounded-4xl shadow bg-black  grid grid-cols-12 gap-2 p-2 min-h-10 items-center">
             {Array.from({ length: state.players.p1.bonusPoints }).map(() => (
-              <span className="rounded-full shadow-xl p-2 bg-sky-600 text-white flex justify-center">
+              <span className="h-5 w-5 rounded-full flex justify-center items-center shadow-xl p-1 bg-sky-600 text-white ">
                 <Circle />
               </span>
             ))}
@@ -85,13 +86,11 @@ export default function App() {
               {playerSymbols.p2}
             </h1>
             <div className="flex gap-2 flex-wrap ">
-              {Array.from({ length: player1.coins }).map(() => (
-                <Coins />
-              ))}
+              {Array.from({ length: player1.coins }).map(
+                () => costSymbols.coins,
+              )}
             </div>
-            <div className="flex gap-2 flex-wrap">
-              
-            </div>
+            <div className="flex gap-2 flex-wrap"></div>
           </div>
           <div className="bg-black rounded shadow text-white p-2">
             <h1 className="text-xl mb-2 flex justify-center">

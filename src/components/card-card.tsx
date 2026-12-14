@@ -41,11 +41,7 @@ function renderGrant(grant: ActionGrant) {
     case "grant-abilities":
       return (
         <div className="flex gap-1 ">
-          {grant.abilityIds.map((abilityId) => (
-            <span className="bg-slate-500 p-2 rounded text-white">
-              {costSymbols[abilityId]}
-            </span>
-          ))}
+          {grant.abilityIds.map((abilityId) => costSymbols[abilityId])}
         </div>
       );
     default:
@@ -57,13 +53,13 @@ export function CardCard({ card }: CardCardProps) {
   const [state, dispatch] = useUiState();
 
   return (
-    <div className="flex flex-col shadow-2xl gap-1 rounded-2xl p-5 w-full min-w-60 min-h-60 items-center">
+    <div className="flex flex-col shadow-2xl gap-1 rounded-2xl p-5  items-center bg-white">
       <h3 className="text-secondary self-start">Grants </h3>
       <div className="flex flex-col gap-1">
         {card.grants.map((grant) => renderGrant(grant))}
       </div>
       <h3 className="text-secondary self-start">Costs</h3>
-      <ul className="flex flex-row gap-1">
+      <ul className="flex flex-wrap justify-center gap-1">
         {Object.entries(card.cost).map(([costKey, val]) =>
           Array.from({ length: val }).map(() => (
             <li>{costSymbols[costKey as CostKey]}</li>
@@ -74,7 +70,7 @@ export function CardCard({ card }: CardCardProps) {
         onClick={() =>
           dispatch(makeBuyCardAction(card.cardId, state.currPlayerId))
         }
-        className="shadow-2xl rounded-2xl p-2 bg-yellow-400 text-white text-shadow-xs font-bold w-auto mt-5"
+        className="shadow-2xl rounded-2xl p-2 bg-amber-400 text-white font-bold w-auto mt-5"
       >
         Purchase
       </button>
