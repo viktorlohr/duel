@@ -9,7 +9,7 @@ import CardsForSaleSection from "./components/cards-for-sale-section";
 import type { GameAction, GameError, GameState, PlayerId } from "./types";
 import { reduceGamestate } from "./pure-logic/reduce-game-state";
 import { gameConfig, initialGameState } from "./game-config";
-import { Circle, FaceAngry, FaceSlightlySmiling } from "lucide-react";
+import { Circle, Coins, FaceAngry, FaceSlightlySmiling } from "lucide-react";
 
 export type UiState = {
   state: GameState;
@@ -47,6 +47,8 @@ export default function App() {
 
   const state = uiState.state;
 
+  const player1 = state.players.p1;
+
   return (
     <div className="flex flex-col gap-7">
       <UiContext value={[uiState.state, dispatch]}>
@@ -60,16 +62,16 @@ export default function App() {
           </h1>
         </div>
         <div className="flex flex-col gap-2">
-          <div className="rounded-4xl shadow bg-black grid grid-cols-12 gap-2 p-2 min-h-10">
-            {Array.from({ length: state.players.p1.bonusPoints }).map(() => (
-              <span className="rounded-full shadow-xl p-2 bg-sky-600 text-white flex justify-center">
+          <div className="rounded-4xl shadow flex gap-2 p-2 min-h-10">
+            {Array.from({ length: state.players.p2.bonusPoints }).map(() => (
+              <span className="rounded-full shadow-xl p-2 bg-sky-600 text-white">
                 <Circle />
               </span>
             ))}
           </div>
-          <div className="rounded-4xl shadow flex gap-2 p-2 min-h-10">
-            {Array.from({ length: state.players.p2.bonusPoints }).map(() => (
-              <span className="rounded-full shadow-xl p-2 bg-sky-600 text-white">
+          <div className="rounded-4xl shadow bg-black grid grid-cols-12 gap-2 p-2 min-h-10">
+            {Array.from({ length: state.players.p1.bonusPoints }).map(() => (
+              <span className="rounded-full shadow-xl p-2 bg-sky-600 text-white flex justify-center">
                 <Circle />
               </span>
             ))}
@@ -78,11 +80,18 @@ export default function App() {
         <CardsForSaleSection cardsForSale={state.cardsForSale} />
 
         <div className="grid grid-cols-2 gap-3">
-          <div className="rounded shadow bg-white p-2">
-            <h1 className="text-xl mb-2 flex justify-center">
+          <div className="rounded shadow bg-white p-2 flex flex-col gap-5">
+            <h1 className="text-xl mb-1 flex self-center">
               {playerSymbols.p2}
             </h1>
-            <div>{JSON.stringify(state.players.p2, null, 2)}</div>
+            <div className="flex gap-2 flex-wrap ">
+              {Array.from({ length: player1.coins }).map(() => (
+                <Coins />
+              ))}
+            </div>
+            <div className="flex gap-2 flex-wrap">
+              
+            </div>
           </div>
           <div className="bg-black rounded shadow text-white p-2">
             <h1 className="text-xl mb-2 flex justify-center">

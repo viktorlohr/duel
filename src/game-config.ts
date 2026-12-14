@@ -5,7 +5,6 @@ import {
   makeBlankPlayer,
   makeBlankState,
   makeBonusGrant,
-  makeBuyCardAction,
   makeBuyCardGrant,
 } from "./factories";
 import type { CardConfig, GameConfig, GameState, Player } from "./types";
