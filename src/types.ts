@@ -7,13 +7,15 @@ export type Card = {
   grants: ActionGrant[];
 };
 
-export type Cost = Record<"coins" | AbilityId, number>;
+export type CostKey = "coins" | AbilityId;
+
+export type Cost = Record<CostKey, number>;
 
 export type ActionGrant =
   | {
       kind: "grant-attack";
       attackPoints: number;
-      possibleRegions: RegionId[];
+      possibleRegions: [RegionId, RegionId];
     }
   | {
       kind: "grant-bonus";
@@ -64,14 +66,20 @@ export type GameAction =
   | AddCoinsAction;
 
 export type GameState = {
-  currentPlayer: PlayerId;
+  currPlayerId: PlayerId;
   cardsForSale: CardId[];
   regionsForSale: RegionId[];
-  regions: Record<RegionId, Region>;
+  regions: Record<RegionId, RegionState>;
   players: Record<PlayerId, Player>;
 };
 
 export type Region = {
+  regionId: RegionId;
+  cost: Cost;
+  grants: ActionGrant[];
+};
+
+export type RegionState = {
   ownedBy: PlayerId | undefined;
   attackedBy: { playerId: PlayerId; attackPoints: number } | undefined;
 };
@@ -90,6 +98,7 @@ export type Player = {
 export type Buff = {
   buffId: BuffId;
   modifier:
+    | { kind: "grant-nothing-yet" }
     | { kind: "grant-additional-attack-point" }
     | { kind: "grant-arbitrary-attack-position" };
 };

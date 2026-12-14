@@ -1,5 +1,7 @@
 import type {
   ActionGrant,
+  Buff,
+  BuffId,
   Card,
   CardConfig,
   CardId,
@@ -7,6 +9,8 @@ import type {
   GameState,
   Player,
   PlayerId,
+  Region,
+  RegionId,
 } from "../types";
 
 export const blankCost: Cost = {
@@ -34,7 +38,7 @@ export function makeBlankPlayer(playerId: PlayerId): Player {
 }
 
 export const blankState: GameState = {
-  currentPlayer: "p1",
+  currPlayerId: "p1",
   cardsForSale: [],
   regionsForSale: [],
   players: {
@@ -78,3 +82,20 @@ export const someGrant: ActionGrant = {
   kind: "grant-bonus",
   bonusPoints: 1,
 };
+
+export function makeBlankRegion(regionId: RegionId): Region {
+  return {
+    regionId,
+    cost: { ...blankCost },
+    grants: [someGrant],
+  };
+}
+
+export function makeBlankBuff(buffId: BuffId): Buff {
+  return {
+    buffId,
+    modifier: {
+      kind: "grant-nothing-yet",
+    },
+  };
+}

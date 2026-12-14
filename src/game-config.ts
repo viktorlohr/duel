@@ -1,5 +1,18 @@
-import { blankCost } from "./test/blank-game-data";
-import type { CardConfig } from "./types";
+import {
+  blankCost,
+  blankState,
+  makeBlankBuff,
+  makeBlankPlayer,
+  makeBlankRegion,
+} from "./test/blank-game-data";
+import type {
+  BuffConfig,
+  CardConfig,
+  GameConfig,
+  GameState,
+  Player,
+  RegionConfig,
+} from "./types";
 
 export const cardConfig: CardConfig = {
   c1: {
@@ -7,11 +20,12 @@ export const cardConfig: CardConfig = {
     level: 1,
     cost: {
       ...blankCost,
-      a1: 1,
-      a2: 1,
+      a1: 2,
+      a2: 3,
+      coins: 2,
     },
     grants: [
-      { kind: "grant-attack", attackPoints: 2, possibleRegions: ["r1", "r2"] },
+      { kind: "grant-attack", attackPoints: 3, possibleRegions: ["r1", "r2"] },
     ],
   },
   c2: {
@@ -20,16 +34,67 @@ export const cardConfig: CardConfig = {
     cost: {
       ...blankCost,
       coins: 1,
+      a1: 1,
+      a2: 1,
     },
-    grants: [{ kind: "grant-bonus", bonusPoints: 1 }],
+    grants: [{ kind: "grant-bonus", bonusPoints: 2 }],
   },
   c3: {
     cardId: "c3",
     level: 1,
     cost: {
       ...blankCost,
+      a2: 1,
       a3: 1,
     },
-    grants: [{ kind: "grant-abilities", abilities: ["a1", "a2", "a3"] }],
+    grants: [{ kind: "grant-abilities", abilities: ["a1", "a1"] }],
   },
+};
+
+export const regionConfig: RegionConfig = {
+  r1: {
+    ...makeBlankRegion("r1"),
+  },
+  r2: {
+    ...makeBlankRegion("r2"),
+  },
+  r3: {
+    ...makeBlankRegion("r3"),
+  },
+};
+
+export const buffConfig: BuffConfig = {
+  b1: {
+    ...makeBlankBuff("b1"),
+  },
+  b2: {
+    ...makeBlankBuff("b2"),
+  },
+  b3: {
+    ...makeBlankBuff("b3"),
+  },
+};
+
+export const gameConfig: GameConfig = {
+  cardConfig,
+  regionConfig,
+  buffConfig,
+};
+
+export const initialP1: Player = {
+  ...makeBlankPlayer("p1"),
+  coins: 2,
+};
+export const initialP2: Player = {
+  ...makeBlankPlayer("p2"),
+  coins: 3,
+};
+
+export const initialGameState: GameState = {
+  ...blankState,
+  players: {
+    p1: initialP1,
+    p2: initialP2,
+  },
+  cardsForSale: ["c1", "c2", "c3"],
 };
