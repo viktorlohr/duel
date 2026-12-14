@@ -1,21 +1,12 @@
 import {
   makeAbilityGrant,
   makeAttackGrant,
-  makeBlankBuff,
   makeBlankCost,
   makeBlankPlayer,
-  makeBlankRegion,
   makeBlankState,
   makeBonusGrant,
 } from "./factories";
-import type {
-  BuffConfig,
-  CardConfig,
-  GameConfig,
-  GameState,
-  Player,
-  RegionConfig,
-} from "./types";
+import type { CardConfig, GameConfig, GameState, Player } from "./types";
 
 export const cardConfig: CardConfig = {
   c1: {
@@ -52,34 +43,34 @@ export const cardConfig: CardConfig = {
   },
 };
 
-export const regionConfig: RegionConfig = {
-  r1: {
-    ...makeBlankRegion("r1"),
-  },
-  r2: {
-    ...makeBlankRegion("r2"),
-  },
-  r3: {
-    ...makeBlankRegion("r3"),
-  },
-};
+// export const regionConfig: RegionConfig = {
+//   r1: {
+//     ...makeBlankRegion("r1"),
+//   },
+//   r2: {
+//     ...makeBlankRegion("r2"),
+//   },
+//   r3: {
+//     ...makeBlankRegion("r3"),
+//   },
+// };
 
-export const buffConfig: BuffConfig = {
-  b1: {
-    ...makeBlankBuff("b1"),
-  },
-  b2: {
-    ...makeBlankBuff("b2"),
-  },
-  b3: {
-    ...makeBlankBuff("b3"),
-  },
-};
+// export const buffConfig: BuffConfig = {
+//   b1: {
+//     ...makeBlankBuff("b1"),
+//   },
+//   b2: {
+//     ...makeBlankBuff("b2"),
+//   },
+//   b3: {
+//     ...makeBlankBuff("b3"),
+//   },
+// };
 
 export const gameConfig: GameConfig = {
   cardConfig,
-  regionConfig,
-  buffConfig,
+  // regionConfig,
+  // buffConfig,
 };
 
 export const initialP1: Player = {

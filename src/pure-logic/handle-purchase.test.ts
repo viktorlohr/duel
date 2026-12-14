@@ -11,6 +11,7 @@ import {
   makeBonusGrant,
   makeAbilityGrant,
   makeBlankAbilites,
+  makeBuyCardGrant,
 } from "../factories";
 import { handleBuyCard } from "./handle-purchase";
 
@@ -28,6 +29,7 @@ const state: GameState = {
         a2: 1,
         a3: 0,
       },
+      actionGrants: [makeBuyCardGrant()],
     },
   },
 };
@@ -61,6 +63,19 @@ const invalidAction1 = makeBuyCardAction("c3", "p1");
 const action = makeBuyCardAction("c2", "p1");
 
 describe("handleBuyCard", () => {
+  it("rejects the purchase if the player was not granted to buy a card", () => {
+    const result = handleBuyCard(
+      { ...makeBlankState(), cardsForSale: ["c1"] },
+      makeBuyCardAction("c1", "p1"),
+      makeBlankCardConfig(),
+    );
+    if (result.ok) {
+      throw new Error("should not be ok");
+    }
+
+    expect(result.error).toEqual("player-was-not-granted-to-buy-card");
+  });
+
   it("rejects the purchase if the card is not for sale", () => {
     const result = handleBuyCard(state, invalidAction1, cardConfig);
     if (result.ok) {
@@ -76,6 +91,30 @@ describe("handleBuyCard", () => {
     }
 
     expect(result.error).toEqual("not-enough-coins");
+  });
+
+  it("removes a buy-card grant from the player", () => {
+    const action = makeBuyCardAction("c1", "p1");
+    const cardConfig = makeBlankCardConfig();
+    const state: GameState = {
+      ...makeBlankState(),
+      cardsForSale: ["c1"],
+      players: {
+        ...makeBlankPlayers(),
+        p1: {
+          ...makeBlankPlayer("p1"),
+          actionGrants: [makeBuyCardGrant()],
+        },
+      },
+    };
+    const newStateResult = handleBuyCard(state, action, cardConfig);
+
+    if (!newStateResult.ok) {
+      throw new Error("should be ok. Msg: " + newStateResult.error);
+    }
+    const newState = newStateResult.value;
+
+    expect(newState.players.p1.actionGrants).toEqual([]);
   });
 
   it("removes the CardId from the table and puts it in the player's playedCards", () => {
@@ -135,6 +174,7 @@ describe("handleBuyCard", () => {
             a1: 1,
           },
           bonusPoints: 1,
+          actionGrants: [makeBuyCardGrant()],
         },
       },
     };
