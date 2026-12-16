@@ -9,7 +9,7 @@ import CardsForSaleSection from "./components/cards-for-sale-section";
 import type { GameAction, GameError, GameState, PlayerId } from "./types";
 import { reduceGamestate } from "./pure-logic/reduce-game-state";
 import { gameConfig, initialGameState } from "./game-config";
-import { FaceAngry, FaceSlightlySmiling } from "lucide-react";
+import { FaceAngry, FaceSlightlySmiling, Info } from "lucide-react";
 import { PlayerDashboard } from "./components/player-dashboard";
 import BonusPointBar from "./components/bonus-point-bar";
 
@@ -52,6 +52,10 @@ export default function App() {
   return (
     <div className="flex flex-col gap-5">
       <UiContext value={[uiState.state, dispatch]}>
+        <div className="text-secondary self-center flex items-center gap-2">
+          <Info />
+          Disclaimer: This project is still a WIP
+        </div>
         <div className="flex justify-center ">
           <h1
             className={`text-2xl rounded shadow   p-2 flex items-center gap-2 *:
