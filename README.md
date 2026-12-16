@@ -2,6 +2,14 @@
 
 A 2-player turn based game inspired by a popular board game.
 
+## Preview
+
+[Here is a preview](https://duel-blush.vercel.app/) of the main branch's current state.
+
+> [!WARNING]
+> Keep in mind that the project is in early development and does not provide a
+> meaningful experience yet.
+
 ## Architecture
 
 The architecture follows the pattern "Functional Core, Imperative Shell".
