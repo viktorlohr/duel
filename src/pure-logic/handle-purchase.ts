@@ -69,7 +69,7 @@ function calculateCoinCost(player: Player, cost: Cost): number {
 }
 
 function tryResolveGrantsImmediately(player: Player): Player {
-  let abilities = player.abilities;
+  let abilities = { ...player.abilities };
   let bonusPoints = player.bonusPoints;
   let actionGrants: ActionGrant[] = [];
 
