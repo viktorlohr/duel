@@ -18,7 +18,7 @@ export function reduceGamestate(
       break;
 
     case "empty-action":
-      newStateResult = ok(state);
+      newStateResult = ok({ ...state });
       break;
     default:
       newStateResult = err("unknown-command");
@@ -30,11 +30,21 @@ export function reduceGamestate(
   let newState = newStateResult.value;
 
   const currentPlayer = newState.players[newState.currPlayerId];
+
   if (currentPlayer.actionGrants.length === 0) {
-    newState.currPlayerId = newState.currPlayerId === "p1" ? "p2" : "p1";
-    newState.players[newState.currPlayerId].actionGrants.push(
-      makeBuyCardGrant(),
-    );
+    const nextPlayerId = newState.currPlayerId === "p1" ? "p2" : "p1";
+    const nextPlayer = newState.players[nextPlayerId];
+    newState = {
+      ...newState,
+      currPlayerId: nextPlayerId,
+      players: {
+        ...newState.players,
+        [nextPlayerId]: {
+          ...nextPlayer,
+          actionGrants: [...nextPlayer.actionGrants, makeBuyCardGrant()],
+        },
+      },
+    };
   }
 
   return ok(newState);

@@ -51,6 +51,8 @@ describe("reduceGameState", () => {
     const newState = newStateResult.value;
 
     expect(newState.currPlayerId).toEqual("p2");
-    expect(newState.players.p2.actionGrants[0].kind).toEqual("buy-card");
+    expect(newState.players.p2.actionGrants.map((grant) => grant.kind)).toEqual(
+      ["buy-card"],
+    );
   });
 });
