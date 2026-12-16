@@ -98,7 +98,7 @@ export function makeBlankRegionState(regionId: RegionId) {
   return {
     regionId,
     ownedBy: undefined,
-    attackedBy: undefined,
+    attackState: undefined,
   };
 }
 

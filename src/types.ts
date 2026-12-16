@@ -112,7 +112,7 @@ export type Region = {
 
 export type RegionState = {
   ownedBy: PlayerId | undefined;
-  attackedBy: { playerId: PlayerId; attackPoints: number } | undefined;
+  attackState: { attackedBy: PlayerId; attackPoints: number } | undefined;
 };
 
 export type Player = {
@@ -142,6 +142,8 @@ export type GameError =
   | "action-not-performed-by-current-player"
   | "player-was-not-granted-to-buy-card"
   | "grant with that id does not exist"
+  | "amount of attack points was not granted"
+  | "attack on this region was not granted"
   | "not-enough-coins"
   | "not-for-sale"
   | "unknown-command"
