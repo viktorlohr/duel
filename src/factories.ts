@@ -19,6 +19,8 @@ import type {
   GameConfig,
   BuyCardGrant,
   EmptyAction,
+  AttackAction,
+  ActionGrantId,
 } from "./types";
 
 export function makeAttackGrant(
@@ -165,15 +167,30 @@ export function makeBuyCardAction(
   performedBy: PlayerId,
 ): BuyCardAction {
   return {
-    actionId: crypto.randomUUID(),
+    grantedBy: crypto.randomUUID(),
     kind: "buy-card",
     cardId,
     performedBy,
   };
 }
 
+export function makeAttackAction(
+  performedBy: PlayerId,
+  grantedBy: ActionGrantId,
+  regionId: RegionId,
+  attackPoints: number,
+): AttackAction {
+  return {
+    performedBy,
+    grantedBy,
+    kind: "attack",
+    regionId,
+    attackPoints,
+  };
+}
+
 export function makeEmptyAction(performedBy: PlayerId): EmptyAction {
-  return { actionId: crypto.randomUUID(), performedBy, kind: "empty-action" };
+  return { grantedBy: crypto.randomUUID(), performedBy, kind: "empty-action" };
 }
 
 export function makeBuyCardGrant(): BuyCardGrant {
