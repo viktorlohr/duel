@@ -1,8 +1,18 @@
-import { createContext, type Dispatch, useContext, useReducer } from "react";
+import {
+  createContext,
+  type Dispatch,
+  type ReactNode,
+  useContext,
+  useReducer,
+} from "react";
 import CardsForSaleSection from "./components/cards-for-sale-section";
-import type { GameAction, GameError, GameState } from "./types";
+import type { GameAction, GameError, GameState, PlayerId } from "./types";
 import { reduceGamestate } from "./pure-logic/reduce-game-state";
 import { gameConfig, initialGameState } from "./game-config";
+import { Circle, Coins, FaceAngry, FaceSlightlySmiling } from "lucide-react";
+import { COST_SYMBOLS } from "./components/constants";
+import { PlayerDashboard } from "./components/player-dashboard";
+import BonusPointBar from "./components/bonus-point-bar";
 
 export type UiState = {
   state: GameState;
@@ -10,17 +20,19 @@ export type UiState = {
 };
 
 export type UiReducer = (uiState: UiState, action: GameAction) => UiState;
-
 export type UiContextType = [GameState, Dispatch<GameAction>];
-
 export const UiContext = createContext<UiContextType | undefined>(undefined);
-
 export const useUiState = (): UiContextType => {
   const context = useContext(UiContext);
   if (!context) {
     throw new Error("useUi must be used within a UiProvider");
   }
   return context;
+};
+
+export const playerSymbols: Record<PlayerId, ReactNode> = {
+  p1: <FaceAngry />,
+  p2: <FaceSlightlySmiling />,
 };
 
 export default function App() {
@@ -39,15 +51,36 @@ export default function App() {
   const state = uiState.state;
 
   return (
-    <UiContext value={[uiState.state, dispatch]}>
-      <h1 className="text-xl">Errors: {JSON.stringify(uiState.error)}</h1>
-      <h1 className="text-xl">Current Player: {state.currPlayerId}</h1>
-      <h1>Cards for sale:</h1>
-      <CardsForSaleSection cardsForSale={state.cardsForSale} />
-      <h1 className="text-xl">State of Player 1:</h1>
-      <div>{JSON.stringify(state.players.p1, null, 2)}</div>
-      <h1 className="text-xl">State of Player 2:</h1>
-      <div>{JSON.stringify(state.players.p2, null, 2)}</div>
-    </UiContext>
+    <div className="flex flex-col gap-5">
+      <UiContext value={[uiState.state, dispatch]}>
+        <div className="flex justify-center ">
+          <h1
+            className={`text-2xl rounded shadow   p-2 flex items-center gap-2 *:
+              ${state.currPlayerId === "p1" ? "bg-black text-white" : "bg-white"}
+              `}
+          >
+            Current Player: {playerSymbols[state.currPlayerId]}
+          </h1>
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <BonusPointBar player={state.players.p2} />
+          <BonusPointBar player={state.players.p1} />
+        </div>
+
+        <CardsForSaleSection cardsForSale={state.cardsForSale} />
+
+        <div className="grid grid-cols-2 gap-3">
+          <PlayerDashboard player={state.players.p2} />
+          <PlayerDashboard player={state.players.p1} />
+        </div>
+
+        {uiState.error && (
+          <div className="mt-5 rounded shadow flex justify-center p-2 bg-red-900 text-white">
+            <h1 className="text-xl">{JSON.stringify(uiState.error)}</h1>
+          </div>
+        )}
+      </UiContext>
+    </div>
   );
 }
