@@ -36,7 +36,6 @@ export function handleBuyCard(
     return err("not-for-sale");
   }
 
-  console.log(coinCost);
   if (coinCost > player.coins) {
     return err("not-enough-coins");
   }

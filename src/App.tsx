@@ -9,8 +9,7 @@ import CardsForSaleSection from "./components/cards-for-sale-section";
 import type { GameAction, GameError, GameState, PlayerId } from "./types";
 import { reduceGamestate } from "./pure-logic/reduce-game-state";
 import { gameConfig, initialGameState } from "./game-config";
-import { Circle, Coins, FaceAngry, FaceSlightlySmiling } from "lucide-react";
-import { COST_SYMBOLS } from "./components/constants";
+import { FaceAngry, FaceSlightlySmiling } from "lucide-react";
 import { PlayerDashboard } from "./components/player-dashboard";
 import BonusPointBar from "./components/bonus-point-bar";
 
