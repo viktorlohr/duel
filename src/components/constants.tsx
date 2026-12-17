@@ -1,7 +1,6 @@
 import {
   Flame,
   HatGlasses,
-  Mountain,
   Shield,
   Sprout,
   MountainSnow,
