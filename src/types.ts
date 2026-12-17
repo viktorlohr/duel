@@ -22,7 +22,8 @@ export type CostKey = "coins" | AbilityId;
 
 export type Cost = Record<CostKey, number>;
 
-export type ActionGrantBase = { grantId: string };
+export type ActionGrantId = string;
+export type ActionGrantBase = { grantId: ActionGrantId };
 
 export type AttackGrant = ActionGrantBase & {
   kind: "grant-attack";
@@ -53,7 +54,7 @@ export type ActionGrant =
   BuyCardGrant | AttackGrant | BonusGrant | AbilityGrant | DecisionGrant;
 
 export type GameActionBase = {
-  actionId: string;
+  grantedBy: ActionGrantId;
   performedBy: PlayerId;
 };
 
@@ -111,7 +112,7 @@ export type Region = {
 
 export type RegionState = {
   ownedBy: PlayerId | undefined;
-  attackedBy: { playerId: PlayerId; attackPoints: number } | undefined;
+  attackState: { attackedBy: PlayerId; attackPoints: number } | undefined;
 };
 
 export type Player = {
@@ -140,6 +141,9 @@ export type GameResult = Result<GameState>;
 export type GameError =
   | "action-not-performed-by-current-player"
   | "player-was-not-granted-to-buy-card"
+  | "grant with that id does not exist"
+  | "amount of attack points was not granted"
+  | "attack on this region was not granted"
   | "not-enough-coins"
   | "not-for-sale"
   | "unknown-command"

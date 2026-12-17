@@ -2,6 +2,7 @@ import type { GameAction, GameConfig, GameResult, GameState } from "../types";
 import { err, ok } from "../result";
 import { handleBuyCard } from "./handle-purchase";
 import { makeBuyCardGrant } from "../factories";
+// import { handleAttack } from "./handle-attack";
 
 export function reduceGamestate(
   state: GameState,
@@ -16,6 +17,9 @@ export function reduceGamestate(
     case "buy-card":
       newStateResult = handleBuyCard(state, action, config.cardConfig);
       break;
+    // case "attack":
+    //   newStateResult = handleAttack(state, action);
+    //   break;
 
     case "empty-action":
       newStateResult = ok({ ...state });
