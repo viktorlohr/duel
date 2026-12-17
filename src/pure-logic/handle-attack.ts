@@ -1,6 +1,5 @@
 import { err, ok } from "../result";
 import type {
-  AttackAction,
   GameResult,
   GameState,
   Player,
@@ -11,41 +10,30 @@ import type {
 
 export function handleAttack(
   state: GameState,
-  action: AttackAction,
+  chosenRegionId: RegionId,
 ): GameResult {
   const currPlayer = state.players[state.currPlayerId];
-
-  const grant = currPlayer.actionGrants.find(
-    (grant) => grant.grantId === action.grantedBy,
+  const attackGrants = currPlayer.actionGrants.filter(
+    (grant) => grant.kind === "grant-attack",
+  );
+  const grant = attackGrants.find((grant) =>
+    grant.possibleRegions.includes(chosenRegionId),
   );
 
   if (!grant) {
-    return err("grant with that id does not exist");
+    return err("attack-on-this-region-was-not-granted");
   }
 
-  if (!(grant.kind === "grant-attack")) {
-    throw new Error("should be attack grant");
-  }
-
-  if (!(grant.attackPoints === action.attackPoints)) {
-    return err("amount of attack points was not granted");
-  }
-
-  if (!grant.possibleRegions.includes(action.regionId)) {
-    return err("attack on this region was not granted");
-  }
-
-  const regionState = state.regionStates[action.regionId];
-
+  const regionState = state.regionStates[chosenRegionId];
   const newRegionState = applyAttackPoints(
-    action.attackPoints,
-    action.performedBy,
+    grant.attackPoints,
+    state.currPlayerId,
     regionState,
   );
 
   const newRegionStates: Record<RegionId, RegionState> = {
     ...state.regionStates,
-    [action.regionId]: newRegionState,
+    [chosenRegionId]: newRegionState,
   };
 
   const newPlayer: Player = {
@@ -60,10 +48,10 @@ export function handleAttack(
     regionStates: {
       ...newRegionStates,
     },
-    players : {
+    players: {
       ...state.players,
-      [action.performedBy]: newPlayer
-    }
+      [state.currPlayerId]: newPlayer,
+    },
   });
 }
 

@@ -20,8 +20,8 @@ import type {
   BuyCardGrant,
   EmptyAction,
   AttackAction,
-  ActionGrantId,
   RegionState,
+  ChooseAttackRegionAction,
 } from "./types";
 
 export function makeAttackGrant(
@@ -95,7 +95,7 @@ export function makeBlankPlayers(): Record<PlayerId, Player> {
   return { p1: makeBlankPlayer("p1"), p2: makeBlankPlayer("p2") };
 }
 
-export function makeBlankRegionState(regionId: RegionId) {
+export function makeBlankRegionState(regionId: RegionId): RegionState {
   return {
     regionId,
     ownedBy: undefined,
@@ -172,7 +172,6 @@ export function makeBuyCardAction(
   performedBy: PlayerId,
 ): BuyCardAction {
   return {
-    grantedBy: crypto.randomUUID(),
     kind: "buy-card",
     cardId,
     performedBy,
@@ -181,13 +180,11 @@ export function makeBuyCardAction(
 
 export function makeAttackAction(
   performedBy: PlayerId,
-  grantedBy: ActionGrantId,
   regionId: RegionId,
   attackPoints: number,
 ): AttackAction {
   return {
     performedBy,
-    grantedBy,
     kind: "attack",
     regionId,
     attackPoints,
@@ -195,9 +192,20 @@ export function makeAttackAction(
 }
 
 export function makeEmptyAction(performedBy: PlayerId): EmptyAction {
-  return { grantedBy: crypto.randomUUID(), performedBy, kind: "empty-action" };
+  return {  performedBy, kind: "empty-action" };
 }
 
 export function makeBuyCardGrant(): BuyCardGrant {
   return { grantId: crypto.randomUUID(), kind: "buy-card" };
+}
+
+export function makeChooseAttackRegionAction(
+  performedBy: PlayerId,
+  chosenRegionId: RegionId,
+): ChooseAttackRegionAction {
+  return {
+    kind: "choose-attack-region",
+    performedBy,
+    chosenRegionId,
+  };
 }

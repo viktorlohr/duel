@@ -54,7 +54,7 @@ export type ActionGrant =
   BuyCardGrant | AttackGrant | BonusGrant | AbilityGrant | DecisionGrant;
 
 export type GameActionBase = {
-  grantedBy: ActionGrantId;
+  // grantedBy: ActionGrantId;
   performedBy: PlayerId;
 };
 
@@ -78,6 +78,12 @@ export type AttackAction = GameActionBase & {
   attackPoints: number;
   regionId: RegionId;
 };
+
+export type ChooseAttackRegionAction = GameActionBase & {
+  kind: "choose-attack-region";
+  chosenRegionId: RegionId;
+};
+
 export type AddCoinsAction = GameActionBase & {
   kind: "add-coins";
   coins: number;
@@ -93,6 +99,7 @@ export type GameAction =
   | SellCardAction
   | BuyRegionAction
   | AttackAction
+  | ChooseAttackRegionAction
   | AddCoinsAction
   | EmptyAction;
 
@@ -111,6 +118,7 @@ export type Region = {
 };
 
 export type RegionState = {
+  regionId: RegionId;
   ownedBy: PlayerId | undefined;
   attackState: { attackedBy: PlayerId; attackPoints: number } | undefined;
 };
@@ -143,7 +151,7 @@ export type GameError =
   | "player-was-not-granted-to-buy-card"
   | "grant with that id does not exist"
   | "amount of attack points was not granted"
-  | "attack on this region was not granted"
+  | "attack-on-this-region-was-not-granted"
   | "not-enough-coins"
   | "not-for-sale"
   | "unknown-command"

@@ -1,5 +1,5 @@
 import {
-  makeAttackAction,
+  makeChooseAttackRegionAction,
   makeAttackGrant,
   makeBlankPlayer,
   makeBlankPlayers,
@@ -8,7 +8,7 @@ import {
   makeBlankState,
 } from "../factories";
 import type {
-  AttackAction,
+  ChooseAttackRegionAction,
   GameError,
   GameState,
   Player,
@@ -17,63 +17,8 @@ import type {
 import { handleAttack } from "./handle-attack";
 
 describe("handleAttack", () => {
-  it("should reject an attack if the player does not have an action grant with the specified id", () => {
-    const state: GameState = {
-      ...makeBlankState(),
-      players: {
-        ...makeBlankPlayers(),
-        p1: {
-          ...makeBlankPlayer("p1"),
-          actionGrants: [],
-        },
-      },
-    };
-    const action: AttackAction = makeAttackAction(
-      "p1",
-      "some-unknown-id",
-      "r1",
-      2,
-    );
-
-    const newStateResult = handleAttack(state, action);
-    if (newStateResult.ok) {
-      throw new Error("should not be ok. State: " + newStateResult.value);
-    }
-    const error = newStateResult.error;
-
-    const expected: GameError = "grant with that id does not exist";
-    expect(error).toEqual(expected);
-  });
-
-  it("should reject the action if the attack points do not match the grant", () => {
-    const grant = makeAttackGrant(["r1", "r2"], 2);
-    const grantId = grant.grantId;
-    const state: GameState = {
-      ...makeBlankState(),
-      players: {
-        ...makeBlankPlayers(),
-        p1: {
-          ...makeBlankPlayer("p1"),
-          actionGrants: [grant],
-        },
-      },
-    };
-    const action: AttackAction = makeAttackAction("p1", grantId, "r1", 1);
-
-    const newStateResult = handleAttack(state, action);
-    if (newStateResult.ok) {
-      throw new Error("should not be ok. State: " + newStateResult.value);
-    }
-    const error = newStateResult.error;
-
-    const expected: GameError = "amount of attack points was not granted";
-
-    expect(error).toEqual(expected);
-  });
-
   it("should reject attack if the region was not presented by the grant", () => {
     const grant = makeAttackGrant(["r1", "r2"], 2);
-    const grantId = grant.grantId;
     const state: GameState = {
       ...makeBlankState(),
       players: {
@@ -84,15 +29,18 @@ describe("handleAttack", () => {
         },
       },
     };
-    const action: AttackAction = makeAttackAction("p1", grantId, "r3", 1);
+    const action: ChooseAttackRegionAction = makeChooseAttackRegionAction(
+      "p1",
+      "r3",
+    );
 
-    const newStateResult = handleAttack(state, action);
+    const newStateResult = handleAttack(state, action.chosenRegionId);
     if (newStateResult.ok) {
       throw new Error("should not be ok. State: " + newStateResult.value);
     }
     const error = newStateResult.error;
 
-    const expected: GameError = "amount of attack points was not granted";
+    const expected: GameError = "attack-on-this-region-was-not-granted";
 
     expect(error).toEqual(expected);
   });
@@ -101,7 +49,6 @@ describe("handleAttack", () => {
     const attackPoints = 2;
     const prevAttackPoints = 1;
     const grant = makeAttackGrant(["r1", "r2"], attackPoints);
-    const grantId = grant.grantId;
     const attackerId = "p1";
     const attackedRegionId = "r1";
     const regionState: RegionState = {
@@ -125,14 +72,12 @@ describe("handleAttack", () => {
         [attackedRegionId]: regionState,
       },
     };
-    const action: AttackAction = makeAttackAction(
+    const action: ChooseAttackRegionAction = makeChooseAttackRegionAction(
       attackerId,
-      grantId,
       attackedRegionId,
-      attackPoints,
     );
 
-    const newStateResult = handleAttack(state, action);
+    const newStateResult = handleAttack(state, action.chosenRegionId);
     if (!newStateResult.ok) {
       throw new Error("should be ok. Msg: " + newStateResult.error);
     }
@@ -152,7 +97,6 @@ describe("handleAttack", () => {
   it("should add the correct amount of attack points. Case: Region was unattacked", () => {
     const attackPoints = 2;
     const grant = makeAttackGrant(["r1", "r2"], attackPoints);
-    const grantId = grant.grantId;
     const attackerId = "p1";
     const attackedRegionId = "r1";
     const regionState: RegionState = {
@@ -173,14 +117,12 @@ describe("handleAttack", () => {
         [attackedRegionId]: regionState,
       },
     };
-    const action: AttackAction = makeAttackAction(
+    const action: ChooseAttackRegionAction = makeChooseAttackRegionAction(
       attackerId,
-      grantId,
       attackedRegionId,
-      attackPoints,
     );
 
-    const newStateResult = handleAttack(state, action);
+    const newStateResult = handleAttack(state, action.chosenRegionId);
     if (!newStateResult.ok) {
       throw new Error("should be ok. Msg: " + newStateResult.error);
     }
@@ -201,7 +143,6 @@ describe("handleAttack", () => {
     const attackPoints = 2;
     const enemyPoints = 3;
     const grant = makeAttackGrant(["r1", "r2"], attackPoints);
-    const grantId = grant.grantId;
     const attackerId = "p1";
     const enemyId = "p2";
     const attackedRegionId = "r1";
@@ -226,14 +167,12 @@ describe("handleAttack", () => {
         [attackedRegionId]: regionState,
       },
     };
-    const action: AttackAction = makeAttackAction(
+    const action: ChooseAttackRegionAction = makeChooseAttackRegionAction(
       attackerId,
-      grantId,
       attackedRegionId,
-      attackPoints,
     );
 
-    const newStateResult = handleAttack(state, action);
+    const newStateResult = handleAttack(state, action.chosenRegionId);
     if (!newStateResult.ok) {
       throw new Error("should be ok. Msg: " + newStateResult.error);
     }
@@ -254,7 +193,6 @@ describe("handleAttack", () => {
     const attackPoints = 2;
     const enemyPoints = 1;
     const grant = makeAttackGrant(["r1", "r2"], attackPoints);
-    const grantId = grant.grantId;
     const attackerId = "p1";
     const enemyId = "p2";
     const attackedRegionId = "r1";
@@ -279,14 +217,12 @@ describe("handleAttack", () => {
         [attackedRegionId]: regionState,
       },
     };
-    const action: AttackAction = makeAttackAction(
+    const action: ChooseAttackRegionAction = makeChooseAttackRegionAction(
       attackerId,
-      grantId,
       attackedRegionId,
-      attackPoints,
     );
 
-    const newStateResult = handleAttack(state, action);
+    const newStateResult = handleAttack(state, action.chosenRegionId);
     if (!newStateResult.ok) {
       throw new Error("should be ok. Msg: " + newStateResult.error);
     }
@@ -306,7 +242,6 @@ describe("handleAttack", () => {
     const attackPoints = 2;
     const enemyPoints = attackPoints;
     const grant = makeAttackGrant(["r1", "r2"], attackPoints);
-    const grantId = grant.grantId;
     const attackerId = "p1";
     const enemyId = "p2";
     const attackedRegionId = "r1";
@@ -331,14 +266,12 @@ describe("handleAttack", () => {
         [attackedRegionId]: regionState,
       },
     };
-    const action: AttackAction = makeAttackAction(
+    const action: ChooseAttackRegionAction = makeChooseAttackRegionAction(
       attackerId,
-      grantId,
       attackedRegionId,
-      attackPoints,
     );
 
-    const newStateResult = handleAttack(state, action);
+    const newStateResult = handleAttack(state, action.chosenRegionId);
     if (!newStateResult.ok) {
       throw new Error("should be ok. Msg: " + newStateResult.error);
     }
@@ -354,7 +287,6 @@ describe("handleAttack", () => {
   it("should remove the attack grant after the action is completed", () => {
     const attackPoints = 2;
     const grant = makeAttackGrant(["r1", "r2"], attackPoints);
-    const grantId = grant.grantId;
     const attackerId = "p1";
     const attackedRegionId = "r1";
 
@@ -371,14 +303,12 @@ describe("handleAttack", () => {
         ...makeBlankRegionStates(),
       },
     };
-    const action: AttackAction = makeAttackAction(
+    const action: ChooseAttackRegionAction = makeChooseAttackRegionAction(
       attackerId,
-      grantId,
       attackedRegionId,
-      attackPoints,
     );
 
-    const newStateResult = handleAttack(state, action);
+    const newStateResult = handleAttack(state, action.chosenRegionId);
     if (!newStateResult.ok) {
       throw new Error("should be ok. Msg: " + newStateResult.error);
     }
