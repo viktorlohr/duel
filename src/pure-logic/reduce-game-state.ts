@@ -2,6 +2,7 @@ import type { GameAction, GameConfig, GameResult, GameState } from "../types";
 import { err, ok } from "../result";
 import { handleBuyCard } from "./handle-purchase";
 import { makeBuyCardGrant } from "../factories";
+import { handleAttack } from "./handle-attack";
 // import { handleAttack } from "./handle-attack";
 
 export function reduceGamestate(
@@ -18,8 +19,11 @@ export function reduceGamestate(
       newStateResult = handleBuyCard(state, action, config.cardConfig);
       break;
     // case "attack":
-    //   newStateResult = handleAttack(state, action);
+    //   newStateResult = handleAttack(state, action.regionId);
     //   break;
+    case "choose-attack-region":
+      newStateResult = handleAttack(state, action.chosenRegionId)
+      break;
 
     case "empty-action":
       newStateResult = ok({ ...state });

@@ -7,8 +7,13 @@ import {
   MountainSnow,
   Coins,
 } from "lucide-react";
-import type { CostKey, RegionId } from "../types";
+import type { CostKey, PlayerId, RegionId } from "../types";
 import type { ReactNode } from "react";
+
+export const PLAYER_COLORS: Record<PlayerId, string> = {
+  p1: "bg-black text-white",
+  p2: "bg-white text-black",
+};
 
 export const COST_SYMBOLS: Record<CostKey, ReactNode> = {
   coins: (

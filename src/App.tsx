@@ -6,12 +6,19 @@ import {
   useReducer,
 } from "react";
 import CardsForSaleSection from "./components/cards-for-sale-section";
-import type { GameAction, GameError, GameState, PlayerId } from "./types";
+import {
+  REGION_IDS,
+  type GameAction,
+  type GameError,
+  type GameState,
+  type PlayerId,
+} from "./types";
 import { reduceGamestate } from "./pure-logic/reduce-game-state";
 import { gameConfig, initialGameState } from "./game-config";
 import { FaceAngry, FaceSlightlySmiling, Info } from "lucide-react";
 import { PlayerDashboard } from "./components/player-dashboard";
 import BonusPointBar from "./components/bonus-point-bar";
+import RegionDisplay from "./components/region-display";
 
 export type UiState = {
   state: GameState;
@@ -56,6 +63,13 @@ export default function App() {
           <Info />
           Disclaimer: This project is still a WIP
         </div>
+
+        {uiState.error && (
+          <div className=" rounded shadow flex justify-center p-2 bg-red-900 text-white">
+            <h1 className="text-xl">{JSON.stringify(uiState.error)}</h1>
+          </div>
+        )}
+
         <div className="flex justify-center ">
           <h1
             className={`text-2xl rounded shadow   p-2 flex items-center gap-2 *:
@@ -64,6 +78,12 @@ export default function App() {
           >
             Current Player: {playerSymbols[state.currPlayerId]}
           </h1>
+        </div>
+
+        <div className="flex justify-center gap-5">
+          {REGION_IDS.map((id) => (
+            <RegionDisplay regionState={state.regionStates[id]} />
+          ))}
         </div>
 
         <div className="flex flex-col gap-2">
@@ -77,12 +97,6 @@ export default function App() {
           <PlayerDashboard player={state.players.p2} />
           <PlayerDashboard player={state.players.p1} />
         </div>
-
-        {uiState.error && (
-          <div className="mt-5 rounded shadow flex justify-center p-2 bg-red-900 text-white">
-            <h1 className="text-xl">{JSON.stringify(uiState.error)}</h1>
-          </div>
-        )}
       </UiContext>
     </div>
   );
