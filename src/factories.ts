@@ -21,6 +21,7 @@ import type {
   EmptyAction,
   AttackAction,
   ActionGrantId,
+  RegionState,
 } from "./types";
 
 export function makeAttackGrant(
@@ -102,6 +103,14 @@ export function makeBlankRegionState(regionId: RegionId) {
   };
 }
 
+export function makeBlankRegionStates(): Record<RegionId, RegionState> {
+  return {
+    r1: makeBlankRegionState("r1"),
+    r2: makeBlankRegionState("r2"),
+    r3: makeBlankRegionState("r3"),
+  };
+}
+
 export function makeBlankState(): GameState {
   return {
     currPlayerId: "p1",
@@ -110,11 +119,7 @@ export function makeBlankState(): GameState {
     players: {
       ...makeBlankPlayers(),
     },
-    regionStates: {
-      r1: makeBlankRegionState("r1"),
-      r2: makeBlankRegionState("r2"),
-      r3: makeBlankRegionState("r3"),
-    },
+    regionStates: makeBlankRegionStates(),
   };
 }
 

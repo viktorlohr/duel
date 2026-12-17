@@ -3,9 +3,11 @@ import {
   makeAttackGrant,
   makeBlankPlayer,
   makeBlankPlayers,
+  makeBlankRegionState,
+  makeBlankRegionStates,
   makeBlankState,
 } from "../factories";
-import type { AttackAction, GameError, GameState } from "../types";
+import type { AttackAction, GameError, GameState, RegionState } from "../types";
 import { handleAttack } from "./handle-attack";
 
 describe("handleAttack", () => {
@@ -89,29 +91,275 @@ describe("handleAttack", () => {
     expect(error).toEqual(expected);
   });
 
-  it.todo(
-    "should add the correct amount of attack points to the chosen region",
-    () => {
-      const grant = makeAttackGrant(["r1", "r2"], 2);
-      const grantId = grant.grantId;
-      const state: GameState = {
-        ...makeBlankState(),
-        players: {
-          ...makeBlankPlayers(),
-          p1: {
-            ...makeBlankPlayer("p1"),
-            actionGrants: [grant],
-          },
+  it("should add the correct amount of attack points. Case: attacker is the same as before", () => {
+    const attackPoints = 2;
+    const prevAttackPoints = 1;
+    const grant = makeAttackGrant(["r1", "r2"], attackPoints);
+    const grantId = grant.grantId;
+    const attackerId = "p1";
+    const attackedRegionId = "r1";
+    const regionState: RegionState = {
+      ...makeBlankRegionState(attackedRegionId),
+      attackState: {
+        attackedBy: attackerId,
+        attackPoints: prevAttackPoints,
+      },
+    };
+    const state: GameState = {
+      ...makeBlankState(),
+      players: {
+        ...makeBlankPlayers(),
+        p1: {
+          ...makeBlankPlayer("p1"),
+          actionGrants: [grant],
         },
-      };
-      const action: AttackAction = makeAttackAction("p1", grantId, "r1", 2);
+      },
+      regionStates: {
+        ...makeBlankRegionStates(),
+        [attackedRegionId]: regionState,
+      },
+    };
+    const action: AttackAction = makeAttackAction(
+      attackerId,
+      grantId,
+      attackedRegionId,
+      attackPoints,
+    );
 
-      const newStateResult = handleAttack(state, action);
+    const newStateResult = handleAttack(state, action);
+    if (!newStateResult.ok) {
+      throw new Error("should be ok. Msg: " + newStateResult.error);
+    }
+    const newState = newStateResult.value;
 
-      if (!newStateResult.ok) {
-        throw new Error("should be ok. Msg: " + newStateResult.error);
-      }
-    },
-  );
+    const expectedRegion: RegionState = {
+      ...makeBlankRegionState(attackedRegionId),
+      attackState: {
+        attackedBy: attackerId,
+        attackPoints: prevAttackPoints + attackPoints,
+      },
+    };
+
+    let expected: GameState = { ...state };
+    expected.regionStates[attackedRegionId] = expectedRegion;
+
+    expect(newState).toEqual(expected);
+  });
+
+  it("should add the correct amount of attack points. Case: Region was unattacked", () => {
+    const attackPoints = 2;
+    const grant = makeAttackGrant(["r1", "r2"], attackPoints);
+    const grantId = grant.grantId;
+    const attackerId = "p1";
+    const attackedRegionId = "r1";
+    const regionState: RegionState = {
+      ...makeBlankRegionState(attackedRegionId),
+      attackState: undefined,
+    };
+    const state: GameState = {
+      ...makeBlankState(),
+      players: {
+        ...makeBlankPlayers(),
+        p1: {
+          ...makeBlankPlayer("p1"),
+          actionGrants: [grant],
+        },
+      },
+      regionStates: {
+        ...makeBlankRegionStates(),
+        [attackedRegionId]: regionState,
+      },
+    };
+    const action: AttackAction = makeAttackAction(
+      attackerId,
+      grantId,
+      attackedRegionId,
+      attackPoints,
+    );
+
+    const newStateResult = handleAttack(state, action);
+    if (!newStateResult.ok) {
+      throw new Error("should be ok. Msg: " + newStateResult.error);
+    }
+    const newState = newStateResult.value;
+
+    const expectedRegion: RegionState = {
+      ...makeBlankRegionState(attackedRegionId),
+      attackState: {
+        attackedBy: attackerId,
+        attackPoints,
+      },
+    };
+
+    let expected: GameState = { ...state };
+    expected.regionStates[attackedRegionId] = expectedRegion;
+
+    expect(newState).toEqual(expected);
+  });
+
+  it("should add the correct amount of attack points. Case: Enemy currently attacks, but is stronger", () => {
+    const attackPoints = 2;
+    const enemyPoints = 3;
+    const grant = makeAttackGrant(["r1", "r2"], attackPoints);
+    const grantId = grant.grantId;
+    const attackerId = "p1";
+    const enemyId = "p2";
+    const attackedRegionId = "r1";
+    const regionState: RegionState = {
+      ...makeBlankRegionState(attackedRegionId),
+      attackState: {
+        attackedBy: enemyId,
+        attackPoints: enemyPoints,
+      },
+    };
+    const state: GameState = {
+      ...makeBlankState(),
+      players: {
+        ...makeBlankPlayers(),
+        p1: {
+          ...makeBlankPlayer("p1"),
+          actionGrants: [grant],
+        },
+      },
+      regionStates: {
+        ...makeBlankRegionStates(),
+        [attackedRegionId]: regionState,
+      },
+    };
+    const action: AttackAction = makeAttackAction(
+      attackerId,
+      grantId,
+      attackedRegionId,
+      attackPoints,
+    );
+
+    const newStateResult = handleAttack(state, action);
+    if (!newStateResult.ok) {
+      throw new Error("should be ok. Msg: " + newStateResult.error);
+    }
+    const newState = newStateResult.value;
+
+    const expectedRegion: RegionState = {
+      ...makeBlankRegionState(attackedRegionId),
+      attackState: {
+        attackedBy: enemyId,
+        attackPoints: enemyPoints - attackPoints,
+      },
+    };
+
+    let expected: GameState = { ...state };
+    expected.regionStates[attackedRegionId] = expectedRegion;
+
+    expect(newState).toEqual(expected);
+  });
+
+  it("should add the correct amount of attack points. Case: Enemy currently attacks, but is weaker", () => {
+    const attackPoints = 2;
+    const enemyPoints = 1;
+    const grant = makeAttackGrant(["r1", "r2"], attackPoints);
+    const grantId = grant.grantId;
+    const attackerId = "p1";
+    const enemyId = "p2";
+    const attackedRegionId = "r1";
+    const regionState: RegionState = {
+      ...makeBlankRegionState(attackedRegionId),
+      attackState: {
+        attackedBy: enemyId,
+        attackPoints: enemyPoints,
+      },
+    };
+    const state: GameState = {
+      ...makeBlankState(),
+      players: {
+        ...makeBlankPlayers(),
+        p1: {
+          ...makeBlankPlayer("p1"),
+          actionGrants: [grant],
+        },
+      },
+      regionStates: {
+        ...makeBlankRegionStates(),
+        [attackedRegionId]: regionState,
+      },
+    };
+    const action: AttackAction = makeAttackAction(
+      attackerId,
+      grantId,
+      attackedRegionId,
+      attackPoints,
+    );
+
+    const newStateResult = handleAttack(state, action);
+    if (!newStateResult.ok) {
+      throw new Error("should be ok. Msg: " + newStateResult.error);
+    }
+    const newState = newStateResult.value;
+
+    const expectedRegion: RegionState = {
+      ...makeBlankRegionState(attackedRegionId),
+      attackState: {
+        attackedBy: attackerId,
+        attackPoints: attackPoints - enemyPoints,
+      },
+    };
+
+    let expected: GameState = { ...state };
+    expected.regionStates[attackedRegionId] = expectedRegion;
+
+    expect(newState).toEqual(expected);
+  });
+  it("should add the correct amount of attack points. Case: Both attackers have equal amount of strength", () => {
+    const attackPoints = 2;
+    const enemyPoints = attackPoints;
+    const grant = makeAttackGrant(["r1", "r2"], attackPoints);
+    const grantId = grant.grantId;
+    const attackerId = "p1";
+    const enemyId = "p2";
+    const attackedRegionId = "r1";
+    const regionState: RegionState = {
+      ...makeBlankRegionState(attackedRegionId),
+      attackState: {
+        attackedBy: enemyId,
+        attackPoints: enemyPoints,
+      },
+    };
+    const state: GameState = {
+      ...makeBlankState(),
+      players: {
+        ...makeBlankPlayers(),
+        p1: {
+          ...makeBlankPlayer("p1"),
+          actionGrants: [grant],
+        },
+      },
+      regionStates: {
+        ...makeBlankRegionStates(),
+        [attackedRegionId]: regionState,
+      },
+    };
+    const action: AttackAction = makeAttackAction(
+      attackerId,
+      grantId,
+      attackedRegionId,
+      attackPoints,
+    );
+
+    const newStateResult = handleAttack(state, action);
+    if (!newStateResult.ok) {
+      throw new Error("should be ok. Msg: " + newStateResult.error);
+    }
+    const newState = newStateResult.value;
+
+    const expectedRegion: RegionState = {
+      ...makeBlankRegionState(attackedRegionId),
+      attackState: undefined,
+    };
+
+    let expected: GameState = { ...state };
+    expected.regionStates[attackedRegionId] = expectedRegion;
+
+    expect(newState).toEqual(expected);
+  });
+
   it.todo("should remove the attack grant after the action is completed");
 });
