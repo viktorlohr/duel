@@ -1,7 +1,7 @@
 import type { ActionGrant, Card, CostKey } from "../types";
 import { ArrowRight, Sword, ArrowLeft, Circle } from "lucide-react";
 import { useUiState } from "../App";
-import { makeBuyCardAction } from "../factories";
+import { makeBuyCardAction, makeSellCardAction } from "../factories";
 import { COST_SYMBOLS, REGION_SYMBOLS } from "./constants";
 
 export type CardCardProps = {
@@ -70,14 +70,24 @@ export function CardCard({ card }: CardCardProps) {
           )),
         )}
       </ul>
-      <button
-        onClick={() =>
-          dispatch(makeBuyCardAction(card.cardId, state.currPlayerId))
-        }
-        className="shadow-2xl rounded-2xl p-2 bg-yellow-400 text-white text-shadow-xs font-bold w-auto mt-5"
-      >
-        Purchase
-      </button>
+      <div className="flex gap-2 ">
+        <button
+          onClick={() =>
+            dispatch(makeBuyCardAction(card.cardId, state.currPlayerId))
+          }
+          className="shadow-2xl rounded-2xl p-2 bg-sky-400 text-white text-shadow-xs font-bold w-auto mt-5"
+        >
+          Purchase
+        </button>
+        <button
+          className="shadow-2xl rounded-2xl p-2 bg-yellow-500 text-white text-shadow-xs font-bold w-auto mt-5"
+          onClick={() =>
+            dispatch(makeSellCardAction(card.cardId, state.currPlayerId))
+          }
+        >
+          Sell
+        </button>
+      </div>
     </div>
   );
 }
