@@ -22,7 +22,6 @@ React + TypeScript
 ## Development Process
 
 The game is developed feature by feature. Pure logic is being implemented test first.
-Once complete, a feature is tested end-to-end using the React Testing Library.
 
 ## Roadmap
 
