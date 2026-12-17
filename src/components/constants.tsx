@@ -6,6 +6,7 @@ import {
   Sprout,
   MountainSnow,
   Coins,
+  Trees,
 } from "lucide-react";
 import type { CostKey, PlayerId, RegionId } from "../types";
 import type { ReactNode } from "react";
@@ -40,7 +41,7 @@ export const COST_SYMBOLS: Record<CostKey, ReactNode> = {
 export const REGION_SYMBOLS: Record<RegionId, ReactNode> = {
   r1: <MountainSnow />,
   r2: <Sprout />,
-  r3: <Mountain />,
+  r3: <Trees />,
   // r5: <Snow />,
   // r4: <Volcano />,
 };
