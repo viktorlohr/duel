@@ -22,6 +22,7 @@ import type {
   AttackAction,
   RegionState,
   ChooseAttackRegionAction,
+  SellCardAction,
 } from "./types";
 
 export function makeAttackGrant(
@@ -115,11 +116,13 @@ export function makeBlankState(): GameState {
   return {
     currPlayerId: "p1",
     cardsForSale: [],
+    discardedCards: [],
     regionsForSale: [],
     players: {
       ...makeBlankPlayers(),
     },
     regionStates: makeBlankRegionStates(),
+    chapter: 1,
   };
 }
 
@@ -178,6 +181,17 @@ export function makeBuyCardAction(
   };
 }
 
+export function makeSellCardAction(
+  cardId: CardId,
+  performedBy: PlayerId,
+): SellCardAction {
+  return {
+    kind: "sell-card",
+    cardId,
+    performedBy,
+  };
+}
+
 export function makeAttackAction(
   performedBy: PlayerId,
   regionId: RegionId,
@@ -192,7 +206,7 @@ export function makeAttackAction(
 }
 
 export function makeEmptyAction(performedBy: PlayerId): EmptyAction {
-  return {  performedBy, kind: "empty-action" };
+  return { performedBy, kind: "empty-action" };
 }
 
 export function makeBuyCardGrant(): BuyCardGrant {

@@ -106,9 +106,11 @@ export type GameAction =
 export type GameState = {
   currPlayerId: PlayerId;
   cardsForSale: CardId[];
+  discardedCards: CardId[];
   regionsForSale: RegionId[];
   regionStates: Record<RegionId, RegionState>;
   players: Record<PlayerId, Player>;
+  chapter: number;
 };
 
 export type Region = {
@@ -148,9 +150,9 @@ export type GameResult = Result<GameState>;
 
 export type GameError =
   | "action-not-performed-by-current-player"
-  | "player-was-not-granted-to-buy-card"
-  | "grant with that id does not exist"
-  | "amount of attack points was not granted"
+  | "player-was-not-granted-to-buy-or-sell-card"
+  | "grant-with-that-id-does-not-exist"
+  | "amount-of-attack-points-was-not-granted"
   | "attack-on-this-region-was-not-granted"
   | "not-enough-coins"
   | "not-for-sale"
