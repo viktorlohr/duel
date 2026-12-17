@@ -1,38 +1,11 @@
-import { type ReactNode } from "react";
-import type { ActionGrant, Card, CostKey, RegionId } from "../types";
-import {
-  ArrowRight,
-  Flame,
-  HatGlasses,
-  Mountain,
-  Shield,
-  Sprout,
-  MountainSnow,
-  Sword,
-  ArrowLeft,
-  Coins,
-  Circle,
-} from "lucide-react";
+import type { ActionGrant, Card, CostKey } from "../types";
+import { ArrowRight, Sword, ArrowLeft, Circle } from "lucide-react";
 import { useUiState } from "../App";
 import { makeBuyCardAction } from "../factories";
+import { COST_SYMBOLS, REGION_SYMBOLS } from "./constants";
 
 export type CardCardProps = {
   card: Card;
-};
-
-const abilitySymbols: Record<CostKey, ReactNode> = {
-  coins: <Coins />,
-  a1: <Shield />,
-  a2: <HatGlasses />,
-  a3: <Flame />,
-};
-
-const regionSymbols: Record<RegionId, ReactNode> = {
-  r1: <MountainSnow />,
-  r2: <Sprout />,
-  r3: <Mountain />,
-  // r5: <Snow />,
-  // r4: <Volcano />,
 };
 
 function renderGrant(grant: ActionGrant) {
@@ -40,7 +13,7 @@ function renderGrant(grant: ActionGrant) {
     case "grant-attack":
       return (
         <div className="flex gap-1 items-center">
-          <span>{regionSymbols[grant.possibleRegions[0]]}</span>
+          <span>{REGION_SYMBOLS[grant.possibleRegions[0]]}</span>
           <span>
             <ArrowLeft />
           </span>
@@ -52,7 +25,7 @@ function renderGrant(grant: ActionGrant) {
           <span>
             <ArrowRight />
           </span>
-          <span>{regionSymbols[grant.possibleRegions[1]]}</span>
+          <span>{REGION_SYMBOLS[grant.possibleRegions[1]]}</span>
         </div>
       );
     case "grant-bonus":
@@ -69,8 +42,8 @@ function renderGrant(grant: ActionGrant) {
       return (
         <div className="flex gap-1 ">
           {grant.abilityIds.map((abilityId) => (
-            <span className="bg-slate-500 p-2 rounded text-white">
-              {abilitySymbols[abilityId]}
+            <span className="bg-slate-500 p-1 rounded shadow text-white">
+              {COST_SYMBOLS[abilityId]}
             </span>
           ))}
         </div>
@@ -93,7 +66,7 @@ export function CardCard({ card }: CardCardProps) {
       <ul className="flex flex-row gap-1">
         {Object.entries(card.cost).map(([costKey, val]) =>
           Array.from({ length: val }).map(() => (
-            <li>{abilitySymbols[costKey as CostKey]}</li>
+            <li>{COST_SYMBOLS[costKey as CostKey]}</li>
           )),
         )}
       </ul>
