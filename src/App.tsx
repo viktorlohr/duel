@@ -65,7 +65,7 @@ export default function App() {
         </div>
 
         {uiState.error && (
-          <div className=" rounded shadow flex justify-center p-2 bg-red-900 text-white">
+          <div className="fixed left-1 rounded shadow-2xl flex justify-center p-2 bg-red-900 text-white">
             <h1 className="text-xl">{JSON.stringify(uiState.error)}</h1>
           </div>
         )}
