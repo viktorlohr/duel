@@ -73,7 +73,7 @@ describe("handleBuyCard", () => {
       throw new Error("should not be ok");
     }
 
-    expect(result.error).toEqual("player-was-not-granted-to-buy-card");
+    expect(result.error).toEqual("player-was-not-granted-to-buy-or-sell-card");
   });
 
   it("rejects the purchase if the card is not for sale", () => {

@@ -26,7 +26,7 @@ export function handleBuyCard(
 
   const grant = player.actionGrants.find((grant) => grant.kind === "buy-card");
   if (!grant) {
-    return err("player-was-not-granted-to-buy-card");
+    return err("player-was-not-granted-to-buy-or-sell-card");
   }
   const otherGrants = player.actionGrants.filter(
     (g) => g.grantId !== grant.grantId,
